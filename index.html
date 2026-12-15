@@ -81,6 +81,11 @@ h3.fase{font:700 1.2rem/1.25 var(--display);margin:2rem 0 .3rem}
 .tag.periodo{white-space:nowrap;line-height:1.35}
 .dbody h4{font:700 1.02rem var(--display);color:var(--ink);margin:1.4rem 0 .1rem}
 .dbody .rl{list-style:none;padding-left:0;margin:.5rem 0 0}.rl li{margin:.3rem 0}.rl li.sub{margin-left:1.2rem}.rl li.sub::before{content:"– "}
+.logo{width:5.5rem;height:5.5rem;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.4rem}
+.logo.cheio{padding:0;object-fit:cover}
+.acts.topo{justify-content:flex-start;max-width:none;margin:0 0 1rem}
+.logo.grande{width:7rem;height:7rem;margin:0 0 1rem}
+.item .chips{margin:.7rem 0 0}
 footer{margin-top:3rem;color:var(--muted);font-size:.88rem}
 @media (max-width:820px){.layout{grid-template-columns:1fr}
 aside{position:static;height:auto;padding:2rem 1.25rem 1rem;border-right:0;border-bottom:1px solid var(--line)}
@@ -347,12 +352,15 @@ const PROJETOS = [
   { categoria:"disciplinares", disciplina:"ihc", tipo:"Slides", titulo:"Slides – Interação Humano-Computador", ano:"2026", pdf:"arquivos/ihc/slides.pdf" },
   { categoria:"disciplinares", disciplina:"ihc", tipo:"Vídeo", titulo:"Vídeo – Interação Humano-Computador", ano:"2026", youtube:"https://youtu.be/C6hy1lidm1A?si=CGa9HfFadZIbaLOx" },
   { categoria:"disciplinares", disciplina:"ihc", tipo:"Código", titulo:"Código – Safe Route", descricao:"Repositório do projeto no GitHub.", ano:"2026", link:"https://github.com/juliamunizcarvalh0/Safe-Route-", rotulo:"Ver no GitHub" },
-  { categoria:"extracurriculares", tipo:"Extensão", titulo:"Eco Indústria Modular – UFABC", descricao:"Projeto de extensão voltado à sustentabilidade, economia circular e uso de software livre, com desenvolvimento de uma aplicação web. Atuei no desenvolvimento e na evolução de funcionalidades, com TypeScript, JavaScript, SQL, Bun, Docker, Supabase e Git/GitLab.", link:"#projeto/eco-industria-modular", rotulo:"Ver detalhes e arquivos" }
+  { categoria:"profissionais", tipo:"Freelance", titulo:"Site da RE Master Paletes", descricao:"Site institucional de uma empresa de paletes de madeira, reforma e logística, desenvolvido como freelancer e usado pela empresa até hoje. Reúne produtos, serviços e formas de contato, com foco em facilitar pedidos de cotação.", ano:"fevereiro a março de 2026", logo:"imagens/re-master-paletes.jpg", logoCheio:true, logoAlt:"Logo da RE Master Paletes", etiquetas:["Google Sites", "HTML", "Google Forms", "Google Maps"], link:"#projeto/re-master-paletes", rotulo:"Ver detalhes", extras:[{ link:"https://www.remasterpaletes.com.br", rotulo:"Visitar site" }] },
+  { categoria:"extracurriculares", tipo:"Extensão", titulo:"Eco Indústria Modular – UFABC", descricao:"Projeto de extensão voltado à sustentabilidade, economia circular e uso de software livre, com desenvolvimento de uma aplicação web. Atuei no desenvolvimento e na evolução de funcionalidades, com TypeScript, JavaScript, SQL, Bun, Docker, Supabase e Git/GitLab.", link:"#projeto/eco-industria-modular", rotulo:"Ver detalhes e arquivos", logo:"imagens/eco-industria-modular.png", logoAlt:"Logo do projeto Eco Indústria Modular", etiquetas:["TypeScript", "JavaScript", "SQL", "Bun", "Docker", "Supabase", "Git"] }
 ];
-const EXTENSOES = {
+const DETALHES = {
   "eco-industria-modular": {
     titulo:"Software Livre e Recursos Educacionais Abertos – Eco Indústria Modular",
     subtitulo:"Projeto de extensão da UFABC · 2026",
+    voltarHref:"#projetos/extracurriculares", voltarTexto:"← Projetos extracurriculares",
+    logo:"imagens/eco-industria-modular.png", logoAlt:"Logo do projeto Eco Indústria Modular",
     resumo:["Participação em projeto de extensão da UFABC voltado à aproximação entre universidade e comunidades de software livre, com foco na colaboração em projetos reais e na democratização do acesso à tecnologia e ao conhecimento. No âmbito da iniciativa, participei do **Eco Indústria Modular**, contribuindo com atividades de desenvolvimento de uma plataforma de software livre relacionada à economia circular e à reciclagem.", "A experiência envolveu contato com desenvolvimento de aplicações web, organização e manutenção de código, integração entre partes da aplicação e trabalho colaborativo em um projeto existente. Também permitiu compreender, na prática, a importância do código aberto, da documentação, da colaboração em comunidades e da autonomia tecnológica."],
     tecnologias:[{"grupo": "Linguagens", "itens": ["TypeScript", "JavaScript", "SQL"]}, {"grupo": "Ambiente e execução", "itens": ["Bun"]}, {"grupo": "Banco de dados e backend", "itens": ["Supabase", "PostgreSQL"]}, {"grupo": "Infraestrutura e desenvolvimento", "itens": ["Docker"]}, {"grupo": "Práticas de desenvolvimento", "itens": ["Git", "Controle de versão", "Trabalho com repositório existente", "Análise e manutenção de código", "Desenvolvimento frontend e backend"]}],
     notaTecnologias:"As tecnologias acima correspondem ao trabalho no Eco Indústria Modular. A descrição oficial do projeto de extensão traz o escopo institucional mais amplo e não cita essas ferramentas.",
@@ -380,9 +388,74 @@ const EXTENSOES = {
       { fase:"Planejamento e acompanhamento", periodo:"09/11 – 03/12/2026", titulo:"Relatório quinzenal 7 (adicional)", pdf:"arquivos/eco-industria-modular/04-planejamento-e-acompanhamento/quinzenal-7.pdf" },
       { fase:"Relatório final", periodo:"24/07 – 06/11/2026", titulo:"Relatório final", nota:"Compreende todo o período de atuação no projeto.", pdf:"arquivos/eco-industria-modular/05-relatorio-final/relatorio-final.pdf" }
     ]
+  },
+  "re-master-paletes": {
+    "titulo": "Site da RE Master Paletes",
+    "subtitulo": "Projeto profissional · Freelance · fevereiro a março de 2026",
+    "voltarHref": "#projetos/profissionais",
+    "voltarTexto": "← Projetos profissionais",
+    "logo": "imagens/re-master-paletes.jpg",
+    "logoCheio": true,
+    "logoAlt": "Logo da RE Master Paletes",
+    "site": "https://www.remasterpaletes.com.br",
+    "siteRotulo": "Visitar site",
+    "resumo": [
+      "A RE Master é uma empresa de paletes de madeira, reforma e logística. Em fevereiro e março de 2026, desenvolvi o site institucional da empresa como freelancer. Ele é usado até hoje, com ajustes feitos ao longo do tempo a pedido do dono.",
+      "O objetivo era ter um site funcional, que servisse de vitrine para a empresa e facilitasse o contato de clientes e interessados, principalmente para pedidos de cotação."
+    ],
+    "secoes": [
+      {
+        "titulo": "Estrutura do site",
+        "itens": [
+          "Cinco páginas: Home, Produtos, Serviços, Sobre nós e Contatos.",
+          "Chamadas para cotação, como o botão “Solicitar cotação” da página inicial, que leva à página de contatos."
+        ]
+      },
+      {
+        "titulo": "Recursos de contato",
+        "itens": [
+          "Formulários do Google que enviam as mensagens de possíveis clientes e interessados para o e-mail da empresa.",
+          "Mapa interativo do Google Maps, na página de contatos, com a localização da empresa.",
+          "Botão em HTML, no rodapé de todas as páginas, que leva direto ao WhatsApp da empresa."
+        ]
+      },
+      {
+        "titulo": "Domínio e publicação",
+        "itens": [
+          "Conexão do site ao domínio da empresa, registrado no Registro.br.",
+          "Redirecionamento do endereço sem www, feito com o redirect.pizza.",
+          "Ao final do trabalho, repassei ao administrador e dono da empresa os dados e acessos de tudo o que utilizei."
+        ]
+      }
+    ],
+    "tecnologias": [
+      {
+        "grupo": "Construção do site",
+        "itens": [
+          "Google Sites",
+          "HTML"
+        ]
+      },
+      {
+        "grupo": "Contato e atendimento",
+        "itens": [
+          "Google Forms",
+          "Google Maps",
+          "WhatsApp"
+        ]
+      },
+      {
+        "grupo": "Domínio e redirecionamento",
+        "itens": [
+          "Registro.br",
+          "redirect.pizza"
+        ]
+      }
+    ],
+    "notaTecnologias": "O site foi feito no Google Sites (no-code), com o botão do WhatsApp escrito em HTML."
   }
 };
-const CATEGORIAS = { pessoais:"Pessoais", extracurriculares:"Extracurriculares" };
+const CATEGORIAS = { profissionais:"Profissionais", extracurriculares:"Extracurriculares", pessoais:"Pessoais" };
 
 // Página inicial: edite o HTML abaixo.
 const HOME = `
@@ -396,6 +469,7 @@ const HOME = `
 
     <h2>Projetos e extensão</h2>
     <p>Além das provas, fiz projetos ao longo das disciplinas, como relatórios, apresentações, vídeos e sites. Eles estão na página de cada disciplina, em <a href="#disciplinas">Disciplinas</a>.</p>
+    <p>Como freelancer, desenvolvi o site de uma empresa de paletes, que está em <a href="#projetos/profissionais">projetos profissionais</a>.</p>
     <p>Participei do projeto de extensão Eco Indústria Modular, que está em <a href="#projetos/extracurriculares">projetos extracurriculares</a>. Também tenho <a href="#projetos/pessoais">projetos pessoais</a>, que refletem minha curiosidade e vontade de aprender, seja por conta própria, seja em cursos.</p>
 
     <h2>Conhecimentos técnicos</h2>
@@ -410,11 +484,11 @@ const HOME = `
 
     <h2>Disponibilidade</h2>
     <p>Moro em Santo André (SP) e estudo de manhã, geralmente das 8h às 12h. Posso atuar no Grande ABC e na capital, principalmente à tarde e à noite.</p>
-    <p>Nunca trabalhei, então busco minha primeira oportunidade para colocar em prática o que aprendi na teoria e desenvolver o que só a prática ensina. Se quiser conversar, escreva para <a href="mailto:brutoledobispo@gmail.com">brutoledobispo@gmail.com</a> ou me chame no <a href="https://www.linkedin.com/in/bruno-toledo-bispo" target="_blank" rel="noopener">LinkedIn</a>. Meu currículo está disponível para <a href="arquivos/curriculo.pdf" download>baixar em PDF</a>.</p>
+    <p>Minha experiência profissional até agora é como freelancer: no início de 2026, desenvolvi o site da RE Master Paletes, que a empresa usa até hoje. Agora busco meu primeiro estágio, para colocar em prática o que aprendi na teoria e desenvolver o que só a prática ensina. Se quiser conversar, escreva para <a href="mailto:brutoledobispo@gmail.com">brutoledobispo@gmail.com</a> ou me chame no <a href="https://www.linkedin.com/in/bruno-toledo-bispo" target="_blank" rel="noopener">LinkedIn</a>. Meu currículo está disponível para <a href="arquivos/curriculo.pdf" download>baixar em PDF</a>.</p>
   </div>
   <div class="doors">
     <a class="door" href="#disciplinas"><b>Disciplinas</b><span>O que cursei, por quadrimestre e área.</span></a>
-    <a class="door" href="#projetos"><b>Projetos</b><span>Pessoais e extracurriculares.</span></a>
+    <a class="door" href="#projetos"><b>Projetos</b><span>Profissionais, extracurriculares e pessoais.</span></a>
   </div>`;
 
 /* ===================== CÓDIGO ===================== */
@@ -466,14 +540,20 @@ function acoes(p){
   if (p.pdf) box.append(linkBtn(p.pdf, "Baixar", p.titulo, true));
   if (id) box.append(linkBtn("https://www.youtube.com/watch?v=" + id, "Ver no YouTube", p.titulo));
   if (p.link) box.append(linkBtn(p.link, p.rotulo || "Abrir", p.titulo));
+  (p.extras || []).forEach(x => box.append(linkBtn(x.link, x.rotulo, p.titulo)));
   return box;
 }
 function linhaProjeto(p, mostrarDisc){
   const d = p.disciplina && porId(p.disciplina);
-  const corpo = el("div", {}, el("h3", { textContent:p.titulo })); if (p.descricao) corpo.append(el("p", { textContent:p.descricao }));
+  const corpo = el("div", {}, el("h3", { textContent:p.titulo }));
+  if (p.descricao) corpo.append(el("p", { textContent:p.descricao }));
+  if (p.etiquetas && p.etiquetas.length) corpo.append(chipsLista(p.etiquetas));
   const meta = [mostrarDisc && d ? d.nome : null, p.ano].filter(Boolean).join(", ");
   if (meta) corpo.append(el("span", { className:"meta", textContent:meta }));
-  return el("li", { className:"item" }, el("span", { className:"tag", textContent:p.tipo }), corpo, acoes(p));
+  const lado = el("div", { className:"tags" });
+  if (p.logo) lado.append(el("img", { className:"logo" + (p.logoCheio ? " cheio" : ""), src:p.logo, alt:p.logoAlt || "Logo", loading:"lazy" }));
+  lado.append(el("span", { className:"tag", textContent:p.tipo }));
+  return el("li", { className:"item" }, lado, corpo, acoes(p));
 }
 
 function paginaHome(){ $main.innerHTML = HOME; document.title = "Bruno Toledo Bispo – Portfólio"; }
@@ -542,7 +622,7 @@ function paginaProjetos(cat){
   g.setAttribute("aria-label", "Categoria");
   [["todos", "Todos"], ...Object.entries(CATEGORIAS)].forEach(([v, l]) => { const b = el("button", { type:"button", textContent:l }); b.setAttribute("aria-pressed", String(v === atual)); b.onclick = () => { location.hash = v === "todos" ? "#projetos" : "#projetos/" + v; }; g.append(b); });
   $main.replaceChildren(el("h1", { textContent:"Projetos" }),
-    el("p", { className:"lead", textContent:"Trabalhos pessoais e atividades extracurriculares. Os projetos feitos nas disciplinas ficam na página de cada disciplina." }), g, ul);
+    el("p", { className:"lead", textContent:"Trabalhos profissionais, atividades extracurriculares e projetos pessoais. Os projetos feitos nas disciplinas ficam na página de cada disciplina." }), g, ul);
 }
 
 function inline(t){
@@ -571,33 +651,43 @@ function textoRico(v){
 }
 const chipsLista = itens => el("ul", { className:"chips" }, ...itens.map(t => el("li", { textContent:t })));
 function paginaProjeto(id){
-  const e = EXTENSOES[id];
-  if (!e) return paginaProjetos("extracurriculares");
+  const e = DETALHES[id];
+  if (!e) return paginaProjetos();
   document.title = e.titulo + " – Bruno Toledo Bispo";
-  const nodes = [el("a", { className:"back", href:"#projetos/extracurriculares", textContent:"← Projetos extracurriculares" }),
-    el("h1", { textContent:e.titulo }), el("p", { className:"lead", textContent:e.subtitulo }),
-    el("h2", { textContent:"Resumo" }), el("div", { className:"prose" }, ...e.resumo.map(p => paragrafo(p))),
-    el("h2", { textContent:"Tecnologias e ferramentas" })];
-  e.tecnologias.forEach(g => nodes.push(el("p", { className:"grp", textContent:g.grupo }), chipsLista(g.itens)));
-  nodes.push(el("span", { className:"meta", textContent:e.notaTecnologias }),
-    el("h2", { textContent:"Conhecimentos e competências" }), el("ul", { className:"topics" }, ...e.competencias.map(t => el("li", { textContent:t }))),
-    el("h2", { textContent:"Palavras-chave" }), chipsLista(e.palavrasChave));
-  const corpo = el("div", { className:"dbody" }, el("span", { className:"meta", textContent:e.oficialNota }));
-  e.oficial.forEach(sec => corpo.append(el("h4", { textContent:sec.titulo }), textoRico(sec.texto)));
-  nodes.push(el("details", {}, el("summary", { textContent:"Descrição oficial do projeto" }), corpo),
-    el("h2", { textContent:"Etapas do projeto" }), el("p", { className:"lead", textContent:e.etapasIntro }));
-  let fase = "", ul = null;
-  e.etapas.forEach(t => {
-    if (t.fase !== fase){
-      fase = t.fase; ul = el("ul", { className:"list" });
-      nodes.push(el("h3", { className:"fase", textContent:fase }), paragrafo(e.fases[fase] || "", "fase-intro"), ul);
-    }
-    const corpoEtapa = el("div", {}, el("h3", { textContent:t.titulo }));
-    if (t.nota) corpoEtapa.append(paragrafo(t.nota));
-    const [ini, fim] = t.periodo.split(" – "), tag = el("span", { className:"tag periodo" });
-    if (fim) tag.append(ini + " –", el("br"), fim); else tag.append(ini);
-    ul.append(el("li", { className:"item" }, tag, corpoEtapa, t.pdf ? acoes(t) : el("span")));
-  });
+  const nodes = [el("a", { className:"back", href:e.voltarHref || "#projetos", textContent:e.voltarTexto || "← Projetos" })];
+  if (e.logo) nodes.push(el("img", { className:"logo grande" + (e.logoCheio ? " cheio" : ""), src:e.logo, alt:e.logoAlt || "Logo" }));
+  nodes.push(el("h1", { textContent:e.titulo }), el("p", { className:"lead", textContent:e.subtitulo }));
+  if (e.site) nodes.push(el("div", { className:"acts topo" }, linkBtn(e.site, e.siteRotulo || "Visitar site", e.titulo)));
+  nodes.push(el("h2", { textContent:"Resumo" }), el("div", { className:"prose" }, ...e.resumo.map(p => paragrafo(p))));
+  (e.secoes || []).forEach(sec => nodes.push(el("h2", { textContent:sec.titulo }),
+    el("ul", { className:"topics" }, ...sec.itens.map(t => { const li = el("li"); li.append(...inline(t)); return li; }))));
+  if (e.tecnologias){
+    nodes.push(el("h2", { textContent:"Tecnologias e ferramentas" }));
+    e.tecnologias.forEach(g => nodes.push(el("p", { className:"grp", textContent:g.grupo }), chipsLista(g.itens)));
+    if (e.notaTecnologias) nodes.push(el("span", { className:"meta", textContent:e.notaTecnologias }));
+  }
+  if (e.competencias) nodes.push(el("h2", { textContent:"Conhecimentos e competências" }), el("ul", { className:"topics" }, ...e.competencias.map(t => el("li", { textContent:t }))));
+  if (e.palavrasChave) nodes.push(el("h2", { textContent:"Palavras-chave" }), chipsLista(e.palavrasChave));
+  if (e.oficial){
+    const corpo = el("div", { className:"dbody" }, el("span", { className:"meta", textContent:e.oficialNota }));
+    e.oficial.forEach(sec => corpo.append(el("h4", { textContent:sec.titulo }), textoRico(sec.texto)));
+    nodes.push(el("details", {}, el("summary", { textContent:"Descrição oficial do projeto" }), corpo));
+  }
+  if (e.etapas){
+    nodes.push(el("h2", { textContent:"Etapas do projeto" }), el("p", { className:"lead", textContent:e.etapasIntro }));
+    let fase = "", ul = null;
+    e.etapas.forEach(t => {
+      if (t.fase !== fase){
+        fase = t.fase; ul = el("ul", { className:"list" });
+        nodes.push(el("h3", { className:"fase", textContent:fase }), paragrafo(e.fases[fase] || "", "fase-intro"), ul);
+      }
+      const corpoEtapa = el("div", {}, el("h3", { textContent:t.titulo }));
+      if (t.nota) corpoEtapa.append(paragrafo(t.nota));
+      const [ini, fim] = t.periodo.split(" – "), tag = el("span", { className:"tag periodo" });
+      if (fim) tag.append(ini + " –", el("br"), fim); else tag.append(ini);
+      ul.append(el("li", { className:"item" }, tag, corpoEtapa, t.pdf ? acoes(t) : el("span")));
+    });
+  }
   $main.replaceChildren(...nodes);
 }
 
