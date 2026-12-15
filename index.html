@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruno Toledo Bispo – Portfólio</title>
+<meta name="description" content="Portfólio acadêmico: formação, disciplinas cursadas e projetos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213D;--muted:#51607A;--paper:#F5F7FA;--panel:#fff;--line:#D5DBE3;--accent:#2547D0;--accent-ink:#fff;--mark:#FFE27A;
+--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Literata",Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--ink:#E8ECF4;--muted:#9AA6BD;--paper:#10172A;--panel:#17203A;--line:#2A3555;--accent:#8FA8FF;--accent-ink:#10172A;--mark:#5B4B12}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:inherit}:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.layout{display:grid;grid-template-columns:280px 1fr;min-height:100vh;max-width:1180px;margin:0 auto}
+aside{position:sticky;top:0;align-self:start;height:100vh;padding:3rem 2rem;display:flex;flex-direction:column;gap:2rem;border-right:1px solid var(--line)}
+.brand{font:700 2rem/1.05 var(--display);letter-spacing:-.02em;text-decoration:none;display:block}
+.brand span,h1 span{background:linear-gradient(transparent 62%,var(--mark) 62%)}
+.sub{color:var(--muted);font-size:.95rem;margin:.6rem 0 0}
+nav{display:flex;flex-direction:column;gap:.25rem}
+nav a{font:500 1.05rem var(--display);text-decoration:none;padding:.6rem .8rem;border-radius:8px;border:1px solid transparent}
+nav a:hover{border-color:var(--line)}
+nav a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+.contact{margin-top:auto;display:flex;flex-direction:column;gap:.3rem;font-size:.95rem}.contact a{color:var(--muted)}
+main{padding:3rem clamp(1.25rem,4vw,3.5rem) 5rem;min-width:0}
+h1{font:700 clamp(1.8rem,4vw,2.6rem)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 .6rem}
+h2{font:700 1.3rem/1.25 var(--display);margin:2rem 0 .5rem}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 1.75rem}
+.prose{max-width:66ch}.prose p{margin:0 0 1rem}
+.back{display:inline-block;margin-bottom:1.25rem;color:var(--muted);font:500 .95rem var(--display)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:2.5rem}
+.door{display:block;text-decoration:none;padding:1.4rem;border:1px solid var(--ink);border-radius:12px}
+.door:hover{background:var(--ink);color:var(--paper)}.door b{font:700 1.3rem var(--display);display:block}
+.door span{font-size:.95rem;opacity:.8}
+.fgroup{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.75rem}
+.fgroup>span{font:500 .9rem var(--display);color:var(--muted);min-width:6.5rem}
+.fgroup button{font:500 .9rem var(--display);padding:.35rem .85rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.fgroup button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.list{list-style:none;margin:1.5rem 0 0;padding:0;border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:8.5rem 1fr auto;gap:1.25rem;align-items:start;padding:1.3rem 0;border-bottom:1px solid var(--line)}
+.tag{font:500 .85rem var(--display);padding:.2rem .6rem;border-radius:6px;background:var(--panel);border:1px solid var(--line);justify-self:start}
+.item h3{font:700 1.2rem/1.25 var(--display);margin:0 0 .3rem}.item h3 a{text-decoration:none}.item h3 a:hover{text-decoration:underline}
+.item p{margin:0;color:var(--muted);font-size:.97rem}.meta{display:block;margin-top:.4rem;font-size:.88rem;color:var(--muted)}
+.go{font:500 .95rem var(--display);padding:.5rem 1rem;border-radius:8px;border:1px solid var(--ink);text-decoration:none;white-space:nowrap}
+.go:hover{background:var(--ink);color:var(--paper)}
+.empty{padding:1.5rem 0;color:var(--muted)}.empty code{background:var(--panel);padding:.1rem .4rem;border-radius:4px;border:1px solid var(--line);font-size:.9rem}
+.topics{max-width:62ch;padding-left:1.2rem}
+dialog{width:min(960px,94vw);max-height:94vh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);overflow:hidden}
+dialog::backdrop{background:rgba(10,15,30,.65)}
+.dhead{display:flex;gap:.75rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.8rem 1rem;border-bottom:1px solid var(--line)}
+.dhead b{font:700 1.05rem var(--display)}
+.dact,.acts{display:flex;gap:.5rem;flex-wrap:wrap}
+.acts{justify-content:flex-end;max-width:17rem}
+button.go{background:transparent;color:var(--ink);cursor:pointer;font-size:.95rem}
+button.go:hover{background:var(--ink);color:var(--paper)}
+.dframe{display:block;width:100%;height:min(74vh,640px);border:0;background:#000}
+.dframe.pdf{background:#fff}
+.dnote{margin:0;padding:.6rem 1rem;font-size:.85rem;color:var(--muted)}
+.tags{display:flex;flex-direction:column;gap:.35rem;align-items:flex-start}
+.item p.clamp{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+details{max-width:62ch;margin:.9rem 0 0;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+summary{cursor:pointer;padding:.6rem .9rem;font:500 .98rem var(--display);list-style:none;display:flex;align-items:center;gap:.6rem}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:.45rem;height:.45rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+details[open] summary::before{transform:rotate(45deg)}
+.dbody{padding:0 .9rem .9rem;color:var(--muted);font-size:.97rem}
+.dbody p{margin:.6rem 0 0}.dbody ul{margin:.6rem 0 0;padding-left:1.2rem}
+@media (prefers-reduced-motion:reduce){summary::before{transition:none}}
+footer{margin-top:3rem;color:var(--muted);font-size:.88rem}
+@media (max-width:820px){.layout{grid-template-columns:1fr}
+aside{position:static;height:auto;padding:2rem 1.25rem 1rem;border-right:0;border-bottom:1px solid var(--line)}
+nav{flex-direction:row;flex-wrap:wrap}.contact{margin-top:0;flex-direction:row;flex-wrap:wrap;gap:1rem}
+.item{grid-template-columns:1fr;gap:.6rem}.go{justify-self:start}.acts{justify-content:flex-start;max-width:none}.fgroup>span{min-width:100%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div>
+      <a class="brand" href="#home">Bruno <span>Toledo Bispo</span></a>
+      <p class="sub">Bacharelado em Ciência e Tecnologia · UFABC</p>
+    </div>
+    <nav aria-label="Páginas do portfólio" id="nav"></nav>
+    <div class="contact">
+      <a href="mailto:brutoledobispo@gmail.com">brutoledobispo@gmail.com</a>
+      <a href="mailto:bruno.t@aluno.ufabc.edu.br">bruno.t@aluno.ufabc.edu.br</a>
+      <a href="https://www.linkedin.com/in/bruno-toledo-bispo" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/brutoledo05" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<dialog id="viewer" aria-labelledby="vt"></dialog>
+
+<script>
+/* ===================== CONTEÚDO (edite aqui) ===================== */
+
+// Quadrimestre: "ano.número". "areas": uma ou mais; o nome da área deve ser igual em todas as disciplinas.
+// codigo, resumo e palavrasChave: do arquivo preparado a partir do Catálogo de Disciplinas de Graduação da UFABC (2025–2026).
+// objetivos e ementa: transcritos do catálogo (IHC não tem texto de objetivos no catálogo, então fica sem).
+// Campos por disciplina (aparecem na página dela quando preenchidos):
+//   objetivos:"texto" (ou lista ["a","b"])  -> "Objetivos oficiais", expansível, junto do resumo
+//   palavrasChave:["a","b"]                 -> lista visível
+//   ementa:"texto"                          -> "Ementa oficial", expansível, junto das palavras-chave
+const DISCIPLINAS = [
+  { id:"becn", nome:"Base Experimental das Ciências Naturais", codigo:"BCS0001-25", q:"2024.2", areas:["Física", "Química", "Biologia"],
+    resumo:"Vivência prática do método científico por meio de experimentos interdisciplinares em laboratório, envolvendo observação, formulação de hipóteses, coleta e análise de dados e comunicação de resultados científicos.",
+    palavrasChave:["Método científico", "Experimentação", "Laboratório", "Interdisciplinaridade", "Divulgação científica"],
+    objetivos:"Por meio da prática em laboratório, familiarizar o aluno com o método científico e desenvolver práticas experimentais interdisciplinares.",
+    ementa:"Experimentos selecionados que abrangem áreas diversas, como física, química e biologia. Desenvolvimento de um projeto final, de caráter científico, cujo tema é escolhido pelos alunos. O método científico. Escrita cientifica. Apresentação de trabalho em simpósio." },
+  { id:"cts", nome:"Ciência, Tecnologia e Sociedade", codigo:"BIR0603-15", q:"2024.2", areas:["Humanidades"],
+    resumo:"Análise crítica das relações históricas e contemporâneas entre ciência, tecnologia e sociedade, considerando diferentes tradições de conhecimento, impactos sociais e responsabilidade de cientistas e profissionais.",
+    palavrasChave:["Ciência e sociedade", "Tecnologia", "Epistemologias", "História da ciência", "Responsabilidade social"],
+    objetivos:"Apresentar o campo de estudos dedicado à análise das relações entre Ciência, Tecnologia e Sociedade, com destaques para sua formação e evolução histórica, principais escolas teóricas e formas de abordagem. Promover o diálogo entre os métodos científicos e de reflexão europeus com as epistemologias de outros povos, assim como suas trajetórias científicas e tecnológicas. Promover o debate crítico entre os alunos visando à compreensão da interdependência entre Ciência, Tecnologia e Sociedade e da responsabilidade social dos cientistas e profissionais, tanto do campo das engenharias quanto do campo das humanidades. Explorar a perspectiva dos Estudos Feministas em Ciência e Tecnologia; Promover discussões sobre Tecnologia e decolonialidade.",
+    ementa:"Ciência, tecnologia e sociedade como campo de estudo. Configurações da tecnociência, suas transformações do século XIX ao XXI. Aceleração do tempo e as mudanças socioespaciais nos âmbitos local e global. Visões de ciência. O lugar dos valores na atividade científico-tecnológica. Conexões e tensões entre sistema econômico, produtivo e científico e tecnológico. C&T e relações de poder. Controvérsias científicas. Política científica e tecnológica, financiamento e fomento da produção científica. Cooperação internacional. Tecnologia para a inclusão social e sustentabilidade. Valores e ética na prática científica. Gênero e questões étnico-raciais na tecnociência." },
+  { id:"bases-matematicas", nome:"Bases Matemáticas", codigo:"BIS0003-15", q:"2024.2", areas:["Matemática"],
+    resumo:"Revisão e aprofundamento de conceitos matemáticos fundamentais do ensino médio, com foco em funções, linguagem matemática e raciocínio lógico como preparação para o ensino superior.",
+    palavrasChave:["Funções reais", "Raciocínio lógico", "Linguagem matemática", "Conjuntos numéricos", "Fundamentos matemáticos"],
+    objetivos:"Revisar conteúdos elementares da matemática do ensino médio, com ênfase nos conceitos relativos à função real, porém sobre um ponto de vista típico do ensino superior, desenvolvendo a capacidade de compreensão e uso da linguagem matemática, do raciocínio lógico, diminuindo as disparidades de formação dos ingressantes no BC&T e concomitantemente ressaltando a estrutura conceitual do conhecimento matemático. Finalmente, a disciplina visa também introduzir conceitos fundamentais do cálculo: limite e de continuidade para funções reais de uma variável.",
+    ementa:"Elementos de Linguagem e Lógica Matemática: proposições, conectivos e quantificadores, condições necessária e suficiente. Elementos da Teoria Ingênua de Conjuntos: Conjuntos, Subconjuntos, Operações com Conjuntos: União e Intersecção. Conjuntos Numéricos: Números naturais. Indução. Números Reais. Equações e Inequações. Funções: definição e propriedades. Funções Injetoras e Sobrejetoras. Operação com Funções. Função Composta e Inversa. Funções Reais: função escada, função módulo, funções lineares, funções polinomiais, funções racionais, funções trigonométricas, funções trigonométricas inversas, funções exponenciais e funções logarítmicas. Gráficos de funções. Transformações do gráfico de uma função: translação e dilatação. Limite e Continuidade: conceito de limite de função; propriedades dos limites; Teorema do Confronto, limites laterais; limites infinitos; Continuidade; Teorema do Valor Intermediário." },
+  { id:"bases-computacionais", nome:"Bases Computacionais da Ciência", codigo:"BIS0005-15", q:"2024.2", areas:["Computação"],
+    resumo:"Introdução à computação aplicada à produção de conhecimento científico, com desenvolvimento de lógica algorítmica, programação básica e uso de ferramentas computacionais para resolver problemas e realizar simulações.",
+    palavrasChave:["Algoritmos", "Lógica de programação", "Computação científica", "Ferramentas computacionais", "Simulação"],
+    objetivos:"Compreender os conceitos básicos e fundamentais da computação, empregar a computação para a produção de conhecimento científico e interdisciplinar, familiarizar com o uso de diferentes tipos de ferramentas (softwares) computacionais, entender algoritmos e lógica de programação e entender sobre as etapas de simulação de sistemas.",
+    ementa:"Fundamentos da computação e a sua relação com a ciência e a matemática, com exemplos práticos. Conceitos básicos de lógica de programação e base de dados. Modelagem e simulações por computador." },
+  { id:"evolucao-vida", nome:"Evolução e Diversificação da Vida na Terra", codigo:"BIL0304-15", q:"2024.2", areas:["Biologia"],
+    resumo:"Introdução aos mecanismos evolutivos e à história da diversificação dos seres vivos, relacionando evolução, biodiversidade, evidências científicas e impactos sociais e tecnológicos.",
+    palavrasChave:["Evolução biológica", "Seleção natural", "Mecanismos evolutivos", "Diversificação da vida", "Evidências da evolução"],
+    objetivos:"Introduzir e aprofundar o conceito de evolução como um processo que envolve elo e transformação dos seres vivos através de mecanismos biológicos. Apresentar a proximidade de tais conceitos com a vida cotidiana e seus impactos sociais e tecnológicos.",
+    ementa:"Pensamento científico, conceito de vida, desenvolvimento do pensamento evolutivo, teoria sintética da evolução, história da classificação dos organismos, história da diversificação da vida na Terra, evolução humana, desenvolvimento tecnológico, organismos unicelulares e acelulares, árvore da vida, macromoléculas, evolução química. Diferentes níveis de organização dos seres vivos e a sua relação com o processo evolutivo. Mecanismos de diversificação da vida relacionados à estrutura e atividade de biomoléculas e de outros níveis de organização. A evolução como produtora de padrões e processos biológicos. Organização taxonômica dos seres vivos." },
+  { id:"estrutura-materia", nome:"Estrutura da Matéria", codigo:"BIK0102-15", q:"2024.2", areas:["Química", "Física"],
+    resumo:"Estudo da constituição da matéria em escala atômica e molecular, relacionando modelos microscópicos às propriedades macroscópicas e às transformações físicas e químicas.",
+    palavrasChave:["Estrutura atômica", "Estrutura molecular", "Modelos da matéria", "Propriedades macroscópicas", "Escala microscópica"],
+    objetivos:"Relacionar propriedades macroscópicas da matéria com sua estrutura atômica e molecular.",
+    ementa:"A disciplina trata da contextualização atômica da Estrutura da Matéria. Por ser uma das disciplinas introdutórias ao Bacharelado Interdisciplinar, o formalismo matemático dos tópicos abordados não é aprofundado, dando ênfase à interpretação qualitativa das leis que regem o comportamento da matéria. Apresenta-se ao aluno uma percepção do macro a partir do micro por meio do estudo dos fenômenos físicos e químicos da matéria. Os principais tópicos abordados são: Do micro ao macro. Bases da teoria atômica. Propriedades dos gases. Natureza elétrica da matéria. Contexto do nascimento do átomo de Bohr (início da Teoria Quântica). Introdução à Mecânica Quântica. Átomos com muitos elétrons e Tabela Periódica. Ligação química. Interações Intermoleculares e Materiais." },
+  { id:"biodiversidade", nome:"Biodiversidade: Interações entre Organismos e Ambiente", codigo:"BCL0306-15", q:"2024.3", areas:["Biologia", "Meio ambiente"],
+    resumo:"Estudo da Terra como sistema ecológico integrado, examinando interações entre organismos e componentes abióticos em diferentes níveis de organização, da população aos ecossistemas.",
+    palavrasChave:["Ecologia", "Ecossistemas", "Dinâmica populacional", "Interações ecológicas", "Biodiversidade"],
+    objetivos:"O objetivo desta disciplina é a compreensão do planeta Terra como um sistema de componentes que interagem e que a ecologia estuda estas interações e como elas influenciam e são influenciadas pelos componentes vivos e não-vivos do planeta. O curso apresentará a Ecologia sob o ponto de vista de diferentes níveis de organização, a saber: organismo, população, comunidade, ecossistema e biosfera. Os alunos deverão compreender minimamente a organização e funcionamento da vida e suas interações com o meio físico e outros organismos, além de desenvolver o pensamento crítico sobre conceitos ecológicos.",
+    ementa:"Meio físico e biomas. Energia e ciclos biogeoquímicos. Adaptação em ambientes variantes. Ciclos de vida, sexo e evolução. Comportamento social. Estrutura de populações. Modelos de crescimento e dinâmica populacional. Predação, competição e modelos matemáticos. Coevolução e mutualismo. Sucessão ecológica. Biodiversidade, conservação e sustentabilidade." },
+  { id:"natureza-informacao", nome:"Natureza da Informação", codigo:"BCM0504-15", q:"2024.3", areas:["Computação"],
+    resumo:"Exploração dos conceitos de dado, informação e conhecimento e dos fundamentos de representação, armazenamento, codificação e transmissão da informação em sistemas analógicos e digitais.",
+    palavrasChave:["Dados e informação", "Teoria da informação", "Entropia", "Codificação", "Representação digital"],
+    objetivos:"Apresentar os fundamentos sobre a origem e a natureza da Informação, e sobre como ela é representada e armazenada.",
+    ementa:"Dados, informações e conhecimento. Teoria da Informação. Entropia. Codificação e teoria da codificação. Álgebra booleana. Representação analógica e digital, conversão A/D e D/A. Noções de semiótica. Introdução às ciências cognitivas e ao cérebro. Informações no DNA." },
+  { id:"geometria-analitica", nome:"Geometria Analítica", codigo:"BCN0404-15", q:"2024.3", areas:["Matemática"],
+    resumo:"Estudo de vetores e da geometria dos espaços euclidianos por meio de métodos algébricos, incluindo retas, planos, distâncias, ângulos e cônicas.",
+    palavrasChave:["Vetores", "Espaços euclidianos", "Retas e planos", "Distâncias e ângulos", "Cônicas"],
+    objetivos:"Introduzir o conceito de vetor e a estrutura algébrica dos espaços euclidianos capacitando os alunos a resolverem problemas geométricos através de seu correspondente algébrico e vice-versa.",
+    ementa:"Vetores: Operações Vetoriais, Combinação Linear, Dependência e Independência Linear; Bases; Sistemas de Coordenadas; Produto Interno e Vetorial; Produto Misto. Retas e Planos; Posições Relativas entre Retas e Planos. Distâncias e ângulos. Elipse: Equação e gráfico; Parábola: Equação e gráfico; Hipérbole: Equação e gráfico. Equação Geral do segundo Grau." },
+  { id:"funcoes-uma-variavel", nome:"Funções de Uma Variável", codigo:"BCN0402-15", q:"2024.3", areas:["Matemática"],
+    resumo:"Estudo do cálculo diferencial e integral de funções reais de uma variável, abordando limites, derivadas e integrais e suas aplicações na análise, modelagem e resolução de problemas.",
+    palavrasChave:["Limites", "Derivadas", "Integrais", "Taxa de variação", "Aplicações do cálculo"],
+    objetivos:"Sistematizar a noção de função de uma variável real e introduzir os principais conceitos do cálculo diferencial e integral, i.e., derivadas e integrais de funções de uma variável. E utilizar esses conceitos na modelagem e na resolução de problemas em diversas áreas do conhecimento.",
+    ementa:"Derivadas. Interpretação Geométrica e Taxa de Variação. Regras de derivação. Derivadas de funções elementares. Derivadas de ordem superior. Diferencial da função de uma variável. Aplicações de derivadas.Fórmula de Taylor. Máximos e mínimos, absolutos e relativos. Análise do comportamento de funções através de derivadas. Regra de L'Hôpital. Crescimento, decrescimento e concavidade. Construções de gráficos. Integral definida. Interpretação geométrica. Propriedades. Antiderivada e Integral indefinida.Teorema fundamental do cálculo. Aplicações da integral definida. Técnicas de Primitivação: técnicas elementares, mudança de variáveis, integração por partes, integração de funções racionais por frações parciais e Integrais trigonométricas. Aplicações ao cálculo de áreas e volumes." },
+  { id:"fenomenos-mecanicos", nome:"Fenômenos Mecânicos", codigo:"BCJ0204-15", q:"2024.3", areas:["Física"],
+    resumo:"Estudo dos fundamentos da mecânica clássica, incluindo vetores, movimento, leis de Newton, trabalho, energia e momento, com aplicação de ferramentas matemáticas à descrição de fenômenos físicos.",
+    palavrasChave:["Vetores", "Cinemática", "Leis de Newton", "Trabalho e energia", "Momento linear"],
+    objetivos:"Inicialmente, apresentar os fundamentos da mecânica clássica com uma abordagem matemática que abrange os conceitos de limite, derivadas e integrais; posteriormente revisar tais conceitos, evidenciando suas aplicações na mecânica clássica, de forma a exercitar o raciocínio lógico-dedutivo do aluno, fazendo com que ele se familiarize com o método científico.",
+    ementa:"Vetores; cinemática; Leis de Newton; aplicações das Leis de Newton; trabalho; teorema do trabalho e da energia cinética; forças conservativas; energia potencial; conservação da energia; diagramas de energia; momento linear; conservação do momento linear; colisões; sistema de muitas partículas e centro de massa; cinemática rotacional; energia de rotação; torque; momento angular; conservação do momento angular; equilíbrio." },
+  { id:"processamento-informacao", nome:"Processamento da Informação", codigo:"BCM0505-22", q:"2025.1", areas:["Computação"],
+    resumo:"Introdução à lógica de programação e aos algoritmos para manipular e processar informações, utilizando variáveis, operadores, funções, estruturas de controle, vetores, matrizes e depuração.",
+    palavrasChave:["Algoritmos", "Variáveis e tipos", "Estruturas de controle", "Vetores e matrizes", "Depuração"],
+    objetivos:"Apresentar os fundamentos sobre manipulação e tratamento da Informação, principalmente por meio da explicação e experimentação dos conceitos e do uso prático da lógica de programação.",
+    ementa:"Introdução a algoritmos. Variáveis e tipos de dados. Operadores aritméticos, lógicos e precedência. Métodos/Funções e parâmetros. Estruturas de seleção. Estruturas de repetição. Vetores. Matrizes. Entrada e saída de dados. Depuração. Melhores práticas de programação." },
+  { id:"funcoes-varias-variaveis", nome:"Funções de Várias Variáveis", codigo:"BCN0407-15", q:"2025.1", areas:["Matemática"],
+    resumo:"Estudo do cálculo diferencial e integral de funções de várias variáveis, incluindo limites, continuidade, derivadas parciais, otimização e integrais múltiplas com aplicações em modelagem.",
+    palavrasChave:["Limites e continuidade", "Derivadas parciais", "Otimização", "Integrais múltiplas", "Modelagem matemática"],
+    objetivos:"Sistematizar a noção de função de várias variáveis reais e introduzir os principais conceitos do cálculo diferencial e integral para tais funções, i.e, limites, derivadas e integrais. Utilizar esses conceitos na modelagem e na resolução de problemas em diversas áreas do conhecimento.",
+    ementa:"Curvas. Parametrização de Curvas. Domínios, curvas de nível e esboço de gráficos. Limite e continuidade. Derivadas parciais. Diferenciabilidade. Derivada direcional. Regra da cadeia. Funções implícitas. Máximos e mínimos. Multiplicadores de Lagrange. Integrais duplas e triplas. Mudança de variáveis. Integração em coordenadas polares, cilíndricas e esféricas. Aplicações no cálculo de áreas e volumes." },
+  { id:"fenomenos-termicos", nome:"Fenômenos Térmicos", codigo:"BCJ0205-15", q:"2025.1", areas:["Física"],
+    resumo:"Estudo de temperatura, calor e termodinâmica, incluindo teoria cinética dos gases, máquinas térmicas e entropia, articulando fundamentos teóricos e práticas experimentais.",
+    palavrasChave:["Temperatura e calor", "Termodinâmica", "Teoria cinética dos gases", "Máquinas térmicas", "Entropia"],
+    objetivos:"Rever conceitos de física térmica apresentados no ensino médio de maneira mais aprofundada e sistemática. Apresentar as leis da termodinâmica, a teoria cinética dos gases e aplicações destes fenômenos em máquinas térmicas. Apresentar uma introdução às práticas experimentais da física envolvendo e exemplificando os conceitos.",
+    ementa:"Temperatura, calor e primeira lei da Termodinâmica; Teoria cinética dos gases; Máquinas Térmicas; Entropia e segunda lei da Termodinâmica." },
+  { id:"transformacoes-quimicas", nome:"Transformações Químicas", codigo:"BCL0307-15", q:"2025.1", areas:["Química"],
+    resumo:"Análise qualitativa, quantitativa e temporal das transformações químicas, incluindo ligações, energia, espontaneidade, balanços de massa e energia e cinética das reações.",
+    palavrasChave:["Reações químicas", "Ligações químicas", "Termoquímica", "Cinética química", "Balanço de massa e energia"],
+    objetivos:"Reconhecer, interpretar e representar as transformações químicas com base em seus aspectos qualitativos, quantitativos e da relação com o tempo.",
+    ementa:"Definição de transformações químicas e sua relação com os seres vivos (e a diversificação das espécies), com o meio ambiente, com a indústria e com a sociedade. Ligações químicas e interações intermoleculares. Representação e classificação das transformações químicas. Entropia, entalpia, energia livre e espontaneidade das transformações. Balanço de massa e energia em transformações químicas. Cinética química, velocidade de reação, energia de ativação, catalisadores. Equilíbrio químico, equilíbrio ácido-base, soluções tampão, equilíbrios de solubilidade." },
+  { id:"ces", nome:"Computadores, Ética e Sociedade", codigo:"MCTA009-13", q:"2025.2", areas:["Humanidades", "Computação"],
+    resumo:"Discussão dos impactos éticos e sociais da computação, abordando ética profissional, comportamento na Internet, privacidade, segurança, software livre, tecnologia e diversidade.",
+    palavrasChave:["Ética profissional", "Impactos da computação", "Privacidade e segurança", "Software livre", "Diversidade tecnológica"],
+    objetivos:"O objetivo do curso é formar e despertar uma consciência ética e moral sobre os diversos aspectos associados aos impactos da Computação na sociedade, analisando suas influências positivas e negativas.",
+    ementa:"Base filosófica da moral e ética. O papel e o impacto da computação na sociedade contemporânea. Comportamento social e Internet. Ética profissional e tecnologia. Aplicações da tecnologia: exemplos de mudança de paradigma. Privacidade versus segurança. Software livre versus software proprietário. O papel da diversidade (de gênero, étnico-racial, etária, cultural) na produção ética da tecnologia e serviços." },
+  { id:"comunicacao-redes", nome:"Comunicação e Redes", codigo:"BCM0506-15", q:"2025.2", areas:["Computação"],
+    resumo:"Estudo dos processos de comunicação e distribuição da informação, com fundamentos de grafos e redes complexas e aplicações em redes sociais, biológicas, tecnológicas, computadores e Internet.",
+    palavrasChave:["Redes complexas", "Teoria dos grafos", "Topologias de rede", "Redes de computadores", "Internet"],
+    objetivos:"Apresentar os fundamentos dos processos de transmissão e distribuição da Informação e o seu impacto na sociedade.",
+    ementa:"Introdução aos conceitos de comunicação e redes. Introdução às Redes Complexas. Introdução à Teoria dos Grafos. Modelos de redes: modelo binomial (grafos aleatórios), redes de mundo pequeno, redes livres de escala. Propriedades estruturais das redes, topologias. Redes sociais, biológicas e tecnológicas. Introdução às redes de computadores e Internet. Modelos de Redes Sociais." },
+  { id:"solucoes-desafios", nome:"Soluções para Desafios em Engenharia", codigo:"ESMA001-23", q:"2025.2", areas:["Engenharia"],
+    resumo:"Experiência interdisciplinar de desenvolvimento de soluções práticas para desafios de engenharia, envolvendo concepção, montagem e avaliação de dispositivos ou sistemas, trabalho em equipe, planejamento e documentação de projetos.",
+    palavrasChave:["Interdisciplinaridade", "Prototipagem", "Sensores e dispositivos", "Trabalho em equipe", "Gestão de projetos"],
+    objetivos:"Introduzir os alunos à interdisciplinaridade e à dinâmica para desafios complexos que requerem soluções práticas, tais como montagem e verificação de desempenho de instrumentos, robôs, dispositivos, sensores ou análogos. • Auxiliar o aluno a reconhecer e integrar as diversas áreas de atuação de carreiras tecnológicas através da experiência de trabalho com graduandos de diversas engenharias, com habilidades, conhecimentos e vocações diferentes; • Estimular o aluno a enfrentar desafios técnicos de forma estruturada e estratégica, através da análise e formulação de problemas complexos. Estimular a pesquisa, concepção, desenvolvimento, documentação e implementação de soluções; • Apresentar e discutir habilidades adicionais decisivas no sucesso pessoal e de equipe em um ambiente de engenharia: planejamento, comunicação interpessoal, trabalho em equipe e administração de projetos.• Desenvolver um projeto em grupo, contendo toda a documentação necessária para a sua implementação e/ou execução. A documentação pode ser escrita ou na forma de multimídia.",
+    ementa:"Desafios técnicos multidisciplinares propostos pelos docentes. O desafio deve ser de ordem prática, típica do ambiente de laboratórios de engenharia, que envolvam a montagem, desenvolvimento, caracterização de instrumentos, dispositivos, robôs, sensores ou análogos. Esses desafios devem estimular os alunos a aplicar seus conhecimentos e experiências de forma racional e planejada através da gestão de uma equipe multidisciplinar, organizada para pesquisar e desenvolver a solução dos problemas propostos. Dessa forma, o aluno desenvolverá sua capacidade de conceber soluções em equipe e descrevê-las segundo uma linguagem técnica." },
+  { id:"probabilidade-estatistica", nome:"Introdução à Probabilidade e à Estatística", codigo:"BIN0406-15", q:"2025.2", areas:["Matemática"],
+    resumo:"Introdução aos fundamentos probabilísticos e estatísticos, incluindo eventos, probabilidade condicional, variáveis aleatórias, distribuições, medidas descritivas e inferência.",
+    palavrasChave:["Probabilidade", "Variáveis aleatórias", "Distribuições", "Estatística descritiva", "Inferência estatística"],
+    objetivos:"Introduzir conceitos essenciais da teoria de probabilidade e da estatística como os conceitos de espaços de probabilidade, de variáveis aleatórias, função de distribuição, esperança e variância.",
+    ementa:"Princípios básicos de análise combinatória. Definição de probabilidade. Probabilidade condicional e independência. Variáveis aleatórias. Funções distribuição de probabilidades discretas e contínuas. Principais distribuições: de Bernoulli, binomial, de Poisson, geométrica, uniforme, exponencial, normal. Variáveis Aleatórias Independentes. Valor médio e variâncias. Estatística descritiva: estimadores de posição e dispersão. Lei fraca dos Grandes números. Teorema Central do Limite. Intervalo de Confiança para a Média e para Proporções. Teste de Hipóteses para a Média." },
+  { id:"edo", nome:"Introdução às Equações Diferenciais Ordinárias", codigo:"BCN0405-15", q:"2025.2", areas:["Matemática"],
+    resumo:"Introdução à modelagem matemática por equações diferenciais ordinárias e às principais técnicas de solução, com estudo de equações de primeira e de ordem superior e suas aplicações.",
+    palavrasChave:["Equações diferenciais", "Equações de primeira ordem", "Equações lineares", "Modelagem matemática", "Aplicações"],
+    objetivos:"Introduzir ao aluno o conceito de Equações Diferenciais Ordinárias, incluindo suas técnicas de solução, aplicações e modelos, bem como os conceitos matemáticos associados. Introduzir ao aluno técnicas de modelagem matemática através de equações diferenciais ordinárias em diversos contextos.",
+    ementa:"Introdução às equações diferenciais: terminologia e alguns modelos matemáticos. Equações diferenciais de primeira ordem: Separação de variáveis. Equações Exatas. Substituições em Equações de 1ª Ordem. Equações Lineares. Equações Autônomas e Análise Qualitativa. Teorema de Existência Unicidade: Enunciado e Consequências. Aplicações Equações diferenciais lineares de ordem superior: Equações lineares homogêneas com coeficientes constantes. Método dos coeficientes indeterminados e de Variação de Parâmetros. Aplicação de equações diferenciais de segunda ordem: modelos mecânicos e elétricos. Resolução de sistemas de duas equações pela conversão a uma EDO de ordem superior." },
+  { id:"fenomenos-eletromagneticos", nome:"Fenômenos Eletromagnéticos", codigo:"BCJ0203-15", q:"2025.2", areas:["Física"],
+    resumo:"Estudo dos fundamentos do eletromagnetismo, desde cargas, campos e potencial elétrico até circuitos, magnetismo, indução e equações de Maxwell.",
+    palavrasChave:["Carga elétrica", "Campo elétrico", "Circuitos elétricos", "Campo magnético", "Equações de Maxwell"],
+    objetivos:"Compreender os conceitos da teoria Eletromagnética através das equações de Maxwell na sua forma integral.",
+    ementa:"Carga elétrica; lei de Coulomb; campo elétrico; lei de Gauss para o campo elétrico; potencial elétrico; capacitância; corrente elétrica e resistência elétrica; circuitos elétricos; campo magnético; campo magnético devido à corrente elétrica (lei de Biot-Savart); lei de Ampere, lei de Gauss para o campo magnético; lei de Faraday (indução e indutância); corrente de deslocamento, Lei de Ampere-Maxwell e equações de Maxwell na forma integral; Introdução às Ondas Eletromagnéticas." },
+  { id:"estrutura-dinamica-social", nome:"Estrutura e Dinâmica Social", codigo:"BIQ0602-15", q:"2025.3", areas:["Humanidades"],
+    resumo:"Análise das estruturas e relações sociais e de sua transformação, considerando cultura, diversidade, Estado, democracia, cidadania, dimensões econômicas e desigualdades de gênero, raça e classe.",
+    palavrasChave:["Estrutura social", "Cidadania", "Desigualdade social", "Gênero, raça e classe", "Diversidade cultural"],
+    objetivos:"Refletir sobre questões que façam a interação com outros indivíduos ser pautada pela observação crítica de acontecimentos e relações entre grupos sociais; Aprender a buscar dados para o desenvolvimento de pesquisas sobre cidadania, desigualdades sociais e econômicas.",
+    ementa:"Estrutura social e relações sociais; Dinâmica cultural, diversidade e religião; Estado, Democracia e Cidadania; Dimensão econômica da sociedade; Desigualdade e realidade social brasileira. Gênero; Raça; Classe; Sustentabilidade." },
+  { id:"programacao-estruturada", nome:"Programação Estruturada", codigo:"MCTA028-15", q:"2025.3", areas:["Computação"],
+    resumo:"Estudo de algoritmos e programação em linguagens compiladas, incluindo controle de fluxo, funções, vetores, matrizes, ponteiros, memória estática e dinâmica, registros, arquivos, processos e recursividade.",
+    palavrasChave:["Algoritmos", "Linguagens compiladas", "Ponteiros e memória", "Funções e parâmetros", "Recursividade"],
+    objetivos:"Apresentar noções básicas e intermediárias sobre algoritmos, programação em linguagens compiladas, compilação, programas em execução (processos), ponteiros, alocação estática e dinâmica de memória, vetores e matrizes, funções e passagem de parâmetros, registros, arquivos e recursividade. Aplicar todos os conceitos apresentados no contexto da resolução de problemas clássicos e novos da computação.",
+    ementa:"Apresentar noções básicas e intermediárias sobre algoritmos, programação em linguagens compiladas, compilação, programas em execução (processos), ponteiros, alocação estática e dinâmica de memória, vetores e matrizes, funções e passagem de parâmetros, registros, arquivos e recursividade. Aplicar todos os conceitos apresentados no contexto da resolução de problemas clássicos e novos da computação." },
+  { id:"historia-cidade-urbanismo", nome:"História da Cidade e do Urbanismo", codigo:"ESZU029-17", q:"2025.3", areas:["Humanidades"],
+    resumo:"Estudo da transformação histórica das cidades e do pensamento urbanístico, da cidade pré-industrial às metrópoles contemporâneas, com atenção à globalização e à experiência brasileira.",
+    palavrasChave:["História urbana", "Urbanismo", "Revolução Industrial", "Metrópoles", "Urbanização brasileira"],
+    objetivos:"Apresentar e discutir os conceitos de história da cidade e do urbanismo.",
+    ementa:"Aspectos conceituais e de análise do processo de transformação da cidade ao longo da História e do urbanismo contemporâneo. A cidade na História. A Revolução Industrial e as origens do urbanismo. O urbanismo no século XX. Metrópoles e megalópoles. A cidade contemporânea: globalização e projetos urbanos. História da cidade e do urbanismo no Brasil." },
+  { id:"bioquimica", nome:"Bioquímica: Estrutura, Propriedades e Funções de Biomoléculas", codigo:"BCL0308-15", q:"2025.3", areas:["Biologia", "Química"],
+    resumo:"Estudo das principais classes de biomoléculas, relacionando suas estruturas e propriedades às funções que desempenham nos processos biológicos e às suas aplicações científicas e tecnológicas.",
+    palavrasChave:["Biomoléculas", "Proteínas", "Carboidratos", "Lipídios", "Funções biológicas"],
+    objetivos:"Conhecer a estrutura das principais biomoléculas correlacionadas com suas propriedades e aplicações em diferentes áreas do conhecimento onde sejam pertinentes.",
+    ementa:"Estudo da estrutura das biomoléculas correlacionada com suas diversas propriedades para entendimento de suas funções nos processos biológicos e possíveis aplicações nos diversos ramos do conhecimento científico e tecnológico." },
+  { id:"fisica-quantica", nome:"Física Quântica", codigo:"BCK0103-15", q:"2025.3", areas:["Física"],
+    resumo:"Introdução aos princípios da mecânica quântica e aos fenômenos da escala atômica, incluindo quantização, dualidade onda-partícula, incerteza, equação de Schrödinger e estrutura do átomo.",
+    palavrasChave:["Mecânica quântica", "Dualidade onda-partícula", "Princípio da incerteza", "Equação de Schrödinger", "Modelo atômico"],
+    objetivos:"Apresentar os conceitos da teoria quântica, com a perspectiva de uma compreensão básica dos fenômenos que se originam na escala atômica, seus efeitos e aplicações tecnológicas.",
+    ementa:"Bases experimentais da Mecânica Quântica. Quantização de Energia e Momento Angular. Modelo de Bohr e átomo de hidrogênio. Dualidade onda-partícula. Relação de incerteza de Heisenberg. Equação de Schrodinger: função de onda, soluções de potenciais unidimensionais simples. Tunelamento. Solução da equação de Schrodinger para o átomo de Hidrogênio. Números quânticos, níveis de energia, spin e princípio de exclusão de Pauli." },
+  { id:"circuitos-digitais", nome:"Circuitos Digitais", codigo:"MCTA006-17", q:"2026.1", areas:["Eletrônica", "Computação"],
+    resumo:"Estudo dos componentes e técnicas lógicas utilizados no projeto de circuitos digitais, incluindo sistemas de numeração, portas lógicas, álgebra booleana, simplificação, elementos sequenciais e circuitos combinacionais.",
+    palavrasChave:["Sistemas de numeração", "Portas lógicas", "Álgebra booleana", "Mapas de Karnaugh", "Circuitos sequenciais"],
+    objetivos:"Apresentar as técnicas e os componentes lógicos discretos utilizados no projeto de circuitos digitais.",
+    ementa:"Revisão dispositivos eletrônicos. Multivibrador astável e monoestável. Sistema de numeração (binário, Gray,..). Portas lógicas e álgebra de Boole. Implementação de circuitos a partir de tabela verdade. Simplificação de circuitos mediante álgebra booleana e mapas de Karnaugh. Latches e flip-flops. Máquinas de estado e contadores síncronos. Dispositivos digitais: codificadores, decodificadores, multiplexadores, demultiplexadores, comparadores, contadores, somadores e elementos de memória. Desenvolvimento de projetos de eletrônica digital." },
+  { id:"bases-epistemologicas", nome:"Bases Epistemológicas da Ciência Moderna", codigo:"BIR0004-15", q:"2026.1", areas:["Humanidades"],
+    resumo:"Introdução à filosofia da ciência, à epistemologia e à metodologia científica, discutindo conhecimento, justificação, lógica, indução, dedução, observação, experimentação e demarcação científica.",
+    palavrasChave:["Epistemologia", "Filosofia da ciência", "Método científico", "Indução e dedução", "Conhecimento objetivo"],
+    objetivos:"Apresentar conceitos fundamentais e problemas clássicos da filosofia da ciência, epistemologia e metodologia científica.",
+    ementa:"Epistemologia e ciência: doxa e episteme; senso comum e justificação da crença; os fundamentos do conhecimento objetivo; o problema do ceticismo; Dedução e indução: o que é um argumento e como funciona; validade e verdade; a importância da lógica no pensamento científico; o problema da indução; Razão e experiência: modelos e realidade; a importância da observação e do experimento; a distinção entre ciência e não ciência; Ciência, história e valores: a ciência e o mundo da vida; ciência e técnica; os limites do progresso científico. Epistemologias feministas; epistemicídio; ciência e crise ambiental e climática." },
+  { id:"aae", nome:"Avaliação Ambiental Estratégica", codigo:"ESAU012-23", q:"2026.1", areas:["Meio ambiente", "Humanidades"],
+    resumo:"Estudo dos fundamentos, etapas e instrumentos da Avaliação Ambiental Estratégica, considerando sua relação com o planejamento, a participação social, experiências internacionais e possibilidades de aplicação no Brasil.",
+    palavrasChave:["Avaliação ambiental estratégica", "Planejamento", "Participação social", "Efetividade ambiental", "Políticas ambientais"],
+    objetivos:"Discutir sobre os fundamentos da AAE, experiências internacionais e perspectivas de aplicação no Brasil",
+    ementa:"A AAE como ferramenta de avaliação ambiental: princípios, fundamentos e conceitos básicos. Origem e difusão. Tiering e hierarquia de planejamento. A Regulação europeia sobre AAE. Sistemática e etapas da AAE. Efetividade da AAE. Participação na AAE. Experiências internacionais. Aplicação da AAE no Brasil iniciativas e perspectivas." },
+  { id:"algebra-linear", nome:"Álgebra Linear", codigo:"MCTB001-17", q:"2026.1", areas:["Matemática"],
+    resumo:"Estudo de espaços vetoriais, matrizes e transformações lineares, incluindo independência linear, bases, sistemas lineares, determinantes, autovalores e autovetores e aplicações científicas e tecnológicas.",
+    palavrasChave:["Espaços vetoriais", "Transformações lineares", "Matrizes", "Determinantes", "Autovalores e autovetores"],
+    objetivos:"Compreender as definições de espaço vetorial e transformação linear. Verificar a dependência e independência linear de conjuntos de vetores. Calcular determinantes, autovalores e autovetores. Associar transformações lineares a suas matrizes em diferentes bases. Aplicar os conceitos e métodos em diversos exemplos nas áreas da ciência e da tecnologia. Perceber e compreender as conexões e generalizações de conceitos geométricos e algébricos tratados no curso. Desenvolver a habilidade de abstração e de raciocínio rigoroso através de demonstrações simples. Compreender espaços vetoriais com produto interno e ser capaz de construir bases ortogonais.",
+    ementa:"Espaços vetoriais. Subespaços vetoriais. Combinações lineares. Dependência e independência linear. Base de um espaço vetorial e mudança de base. Transformações lineares. Núcleo e imagem de uma transformação linear. Posto e nulidade de transformações lineares. Representação matricial de transformações. Sistemas de equações lineares. Representação de sistemas lineares por matrizes. Matrizes escalonadas. Sistemas homogêneos. Determinantes. Autovalores e autovetores. Polinômio característico. Base de autovetores. Diagonalização de operadores. Produtos internos e normas. Processo de ortogonalização de Gram–Schmidt." },
+  { id:"metodos-experimentais", nome:"Métodos Experimentais em Engenharia", codigo:"ESTO017-17", q:"2026.2", areas:["Engenharia"],
+    resumo:"Estudo de metrologia, instrumentação e procedimentos de medição de grandezas de engenharia, com análise de incertezas, tratamento estatístico de dados, ajuste de curvas e elaboração de relatórios experimentais.",
+    palavrasChave:["Metrologia", "Instrumentação", "Incertezas de medição", "Análise estatística", "Experimentos de engenharia"],
+    objetivos:"Os objetivos dessa disciplina são: apresentar os princípios de metrologia e instrumentação para determinação de grandezas fundamentais da Engenharia (mecânicas, térmicas, químicas, elétricas, ópticas); abordar a análise de incertezas e análise estatística de dados experimentais na estimativa da precisão de medidas em Engenharia; estabelecer os princípios para a elaboração de Relatórios Técnicos. O aluno deverá adquirir uma visão geral dos elementos básicos dos sistemas de instrumentação, bem como de suas características e limitações. Deverá tomar consciência das incertezas associadas a medidas realizadas através de equipamentos e aparelhos. Aprenderá os procedimentos básicos de análise estatística de dados experimentais e realizará ajustes de curvas, testes de hipótese e histogramas a partir de medidas práticas de grandezas fundamentais da Engenharia. Deverá aprender a elaborar relatórios técnicos objetivos e concisos.",
+    ementa:"Conceitos básicos de medições: calibração, ajustes e padrões. Análise de dados experimentais: causas e tipos de incertezas, análise estatística de dados experimentais e ajuste de curvas. Experimentos e projetos de medição das principais grandezas físicas associadas às engenharias. Preparação de relatórios." },
+  { id:"sistemas-digitais", nome:"Sistemas Digitais", codigo:"MCTA024-13", q:"2026.2", areas:["Eletrônica", "Computação"],
+    resumo:"Estudo de técnicas e ferramentas para análise e projeto de sistemas digitais, incluindo conversão analógico-digital, descrição e simulação em VHDL, dispositivos programáveis, concorrência e projeto modular.",
+    palavrasChave:["VHDL", "Simulação digital", "Conversão A/D", "Dispositivos programáveis", "Projeto modular"],
+    objetivos:"Apresentar técnicas, metodologias e ferramentas para analisar e projetar sistemas digitais simples, mas não triviais.",
+    ementa:"Sistemas digitais. Conversor analógico-digital. Introdução à linguagem VHDL. Descrição, modelagem e simulação de circuitos digitais. Dispositivos lógicos programáveis. Concorrência e paralelismo em sistemas digitais. Princípios de técnicas de projeto. Projeto de sistemas digitais: hierárquico e modular. Projeto estruturado e implementação de circuitos digitais. Uso de ferramentas de software, sistemas de desenvolvimento. Comunicação entre sistemas. Controle por hardware e microprogramado. Exemplos comerciais e estudo de casos para os tópicos abordados." },
+  { id:"matematica-discreta", nome:"Matemática Discreta", codigo:"MCTB019-17", q:"2026.2", areas:["Matemática", "Computação"],
+    resumo:"Estudo de lógica, conjuntos, relações, grafos, funções, combinatória e técnicas de demonstração matemática, com ênfase em rigor formal, indução e recorrências.",
+    palavrasChave:["Lógica de primeira ordem", "Teoria dos conjuntos", "Relações e grafos", "Indução matemática", "Combinatória"],
+    objetivos:"Utilizar a linguagem da lógica de primeira ordem. Compreender diferentes tipos de relações. Construir demonstrações com uso de notação adequada e argumentação logicamente fundamentada. Entender a necessidade do rigor formal ao se argumentar. Desenvolver, em particular, a capacidade de elaborar provas indutivas. Interpretar problemas de contagem em termos matemáticos. Aplicar técnicas de combinatória básica. Conhecer noções de cardinalidade em geral. Reconhecer as diferenças entre estruturas discretas e contínuas.",
+    ementa:"Elementos de lógica clássica de primeira ordem. Teoria intuitiva dos conjuntos. Relações e grafos. Relações de equivalência. Relações de ordem. Funções. Técnicas de demonstração: prova direta, prova por contradição. Indução finita. Relações de recorrência. Cardinalidade: conjuntos finitos e infinitos; conjuntos enumeráveis e não enumeráveis. Princípios de contagem e combinatória. Princípio de inclusão e exclusão. Princípio das casas dos pombos." },
+  { id:"inovacoes-engenharia", nome:"Inovações para Engenharia", codigo:"ESMA002-23", q:"2026.3", areas:["Engenharia"],
+    resumo:"Aplicação de metodologias de inovação e Design Thinking para propor soluções a problemas reais, incluindo pesquisa com usuários, prototipagem, gestão ágil, desenvolvimento de modelos de negócio e apresentação de pitches.",
+    palavrasChave:["Design Thinking", "Inovação", "Prototipagem", "Gestão ágil", "Modelo de negócios"],
+    objetivos:"Trabalhar com os alunos conceitos de Inovação no uso de tecnologias diversas. Exercitar com os alunos a metodologia “Design Thinking”, na abordagem de propostas de solução a problemas reais. Auxiliar o aluno a trabalhar com as etapas de uma gestão ágil em inovação. Auxiliar os alunos a desenvolverem o Modelo de Negócios para as inovações demonstradas. Apresentar e exercitar habilidades sócio comportamentais em ambientes multidisciplinares: planejamento, comunicação interpessoal, trabalho em equipe, gestão do tempo e de tarefas. Exercitar a mentalidade crítica de melhoria contínua de tarefas, processos e produtos. Desenvolver, demonstrar e documentar um protótipo de inovação. Auxiliar os alunos a sintetizarem o “Pitch” do produto da inovação, de forma expositiva presencial e multimídia. Apresentar o protótipo do produto num evento de lançamento e vendas.",
+    ementa:"Apresentação e uso de ferramentas de prototipagem tais como: impressão aditiva para design, ferramentas de corte, ferramentas de modelagem para materiais diversos e softwares de design. Pesquisa Empática com o público - alvo. Propostas de soluções inovadoras a problemas reais. Metodologia “Design Thinking”. Mentalidade “Agile” de gestão do tempo e de tarefas. Pesquisa técnica crítica. Desenvolvimento “hands-on”. Elaboração de “Pitch”s. Prototipagem. Modelo de Negócios. Feira de Lançamento e Venda dos Produtos. Apresentação e Documentação multimídia." },
+  { id:"projeto-dirigido", nome:"Projeto Dirigido", codigo:"BCS0002-25", q:"2026.3", areas:["Engenharia"],
+    resumo:"Atividade orientada de integração interdisciplinar, na qual o estudante desenvolve um projeto teórico, experimental ou computacional sob orientação docente, articulando conhecimentos acadêmicos e diálogo com a comunidade externa.",
+    palavrasChave:["Interdisciplinaridade", "Iniciação científica", "Projeto orientado", "Pesquisa aplicada", "Extensão universitária"],
+    objetivos:"Praticar a interdisciplinaridade do conhecimento vivenciado pelo discente no conjunto de componentes curriculares obrigatórias, de opção-limitada e opção-livre do Bacharelado em Ciência e Tecnologia (BC&T), por meio de atividades extracurriculares ligadas aos Programas de Iniciação Científica (Pesquisando Desde o Primeiro Dia – PDPD, Programa de Iniciação Científica – PIC, Programa Institucional de Bolsas de Iniciação Científica – PIBIC, Programa PIBIC nas Ações Afirmativas, Programa Institucional de Bolsas de Iniciação em Desenvolvimento Tecnológico e Inovação – PIBITI, Jovens Talentos Para a Ciência – JTC, Programa de Iniciação Científica) ou aos Grupos Mini Baja, Grupo de Pesquisa e Desenvolvimento Aeroespacial (Aerodesign e Foguetes), IEEE UFABC, Empresa Júnior UFABC, Liga Universitária de Empreendedorismo - LUE UFABC, entre outros. Os alunos também podem, individualmente ou em grupo, propor soluções para problemas, aderentes aos eixos do conhecimento do BC&T (energia, representação e simulação, processos de transformação, estrutura da matéria, humanidades e informação), na forma, por exemplo, de desenvolvimento de produto inovador ou de análise técnico-científica.",
+    ementa:"Elaboração de projeto teórico, experimental ou computacional a ser desenvolvido sob a orientação de um ou mais professores da UFABC e em diálogo com a comunidade externa à Universidade." },
+  { id:"ihc", nome:"Interação Humano-Computador", codigo:"MCZA008-17", q:"2026.3", areas:["Computação"],
+    resumo:"Estudo da interação entre pessoas e sistemas computacionais, com foco em usabilidade, fatores humanos e tecnológicos, design de interfaces, engenharia de usabilidade, heurísticas e métodos de avaliação.",
+    palavrasChave:["Usabilidade", "Interfaces", "Fatores humanos", "Heurísticas", "Avaliação de usabilidade"],
+    ementa:"Introdução aos conceitos fundamentais da interação entre o usuário e o computador. Definição de usabilidade. Gerações de interfaces e dos dispositivos de interação - a evolução dos tipos de interfaces para interação usuário-computador. Aspectos humanos. Aspectos tecnológicos. Métodos e técnicas de design. Ciclo de vida da engenharia de usabilidade. Heurísticas para usabilidade. Ferramentas de suporte. Métodos para avaliação da usabilidade. Padrões para interfaces. Interação do usuário com sistemas hipermídia. Desenvolvimento prático em avaliação e construção de interfaces." },
+  { id:"arquitetura-computadores", nome:"Arquitetura de Computadores", codigo:"MCTA004-17", q:"2026.3", areas:["Computação", "Eletrônica"],
+    resumo:"Estudo da organização e arquitetura de computadores, relacionando hardware e software, lógica digital, instruções, processadores, hierarquia de memória, paralelismo e avaliação de desempenho e confiabilidade.",
+    palavrasChave:["Organização de computadores", "Hardware e software", "Linguagem de máquina", "Hierarquia de memória", "Paralelismo"],
+    objetivos:"Apresentar os conceitos fundamentais de arquitetura e organização de computadores. Relacionar a aplicação dos conceitos fundamentais nos projetos modernos de sistemas computacionais. Apresentar e discutir o papel da tecnologia na implementação das arquiteturas de computadores e de sistemas computacionais. Apresentar as estratégias e técnicas de melhoria de desempenho e confiabilidade dos sistemas computacionais.",
+    ementa:"História e evolução de arquiteturas e sistemas computacionais. Hardware dos computadores digitais. Lógica digital binária. Processamento. Instruções e linguagem de máquina. Microprocessadores e memórias modernas, hierarquia de memória. Arquitetura de computadores pessoais e estudo de casos. Paralelismo de instruções, paralelismo de dados, paralelismo de tarefas, computadores paralelos. Sistemas computacionais, organização e avaliação. Avaliação quantitativa de arquiteturas e organização de computadores." },
+  { id:"modelagem-banco-dados", nome:"Modelagem de Banco de Dados", codigo:"MCCC012-23", q:"2026.3", areas:["Computação"],
+    resumo:"Estudo dos fundamentos e modelos de sistemas de banco de dados, com foco no projeto conceitual e lógico, modelo relacional, ciclo de vida, normalização e avaliação da qualidade dos modelos.",
+    palavrasChave:["Banco de dados", "Modelo relacional", "Modelagem conceitual", "Modelagem lógica", "Normalização"],
+    objetivos:"Compreender conceitos e características fundamentais dos sistemas de banco de dados e os diferentes modelos de dados suportados. Projetar e evoluir modelos de banco de dados. Avaliar a qualidade de modelos de banco de dados considerando regras de normalização de dados.",
+    ementa:"Fundamentos de sistemas gerenciadores de banco de dados: conceitos e tipos de modelos de dados. Modelo relacional de dados: características e estrutura. Ciclo de vida do banco de dados: conceitos e etapas. Projeto de banco de dados: conceitos, etapas e padrão de nomenclatura. Projeto conceitual de banco de dados: propósito, linguagens de representação e abordagens de desenvolvimento. Projeto lógico de banco de dados: propósito e linguagens. Dependência funcional e normalização. Evolução de modelos de banco de dados: conceitos e abordagens de tratamento." }
+];
+
+// Projetos e materiais. categoria: pessoais | disciplinares | extracurriculares
+// Campos: tipo, titulo, descricao (opcional), ano, e o que se aplica ao item:
+//   pdf:"arquivos/nome.pdf"        -> botões Visualizar (dentro do site) e Baixar
+//   youtube:"https://youtu.be/ID"  -> botão Assistir (player no site) e Ver no YouTube
+//   link:"https://..." + rotulo    -> botão para qualquer página externa (artigos, plataformas)
+// Pode usar mais de um no mesmo item. Em "disciplinares", "disciplina" é o id de uma disciplina acima.
+// Dica: um PDF por pasta de disciplina, sem espaços nem acentos (ex.: arquivos/becn/relatorio.pdf).
+const PROJETOS = [
+  { categoria:"disciplinares", disciplina:"becn", tipo:"Relatório", titulo:"Relatório – Base Experimental das Ciências Naturais", ano:"2024", pdf:"arquivos/becn/relatorio.pdf" },
+  { categoria:"disciplinares", disciplina:"becn", tipo:"Vídeo", titulo:"Vídeo – Base Experimental das Ciências Naturais", ano:"2024", youtube:"https://youtu.be/FqnU-nG6jJ4" },
+  { categoria:"disciplinares", disciplina:"cts", tipo:"Texto", titulo:"Textos no Medium", descricao:"Textos de minha autoria publicados no Medium.", ano:"2024", link:"https://medium.com/@brutoledobispo", rotulo:"Ler no Medium" },
+  { categoria:"disciplinares", disciplina:"biodiversidade", tipo:"Vídeo", titulo:"Vídeo – Biodiversidade: Interações entre Organismos e Ambiente", ano:"2024", youtube:"https://youtu.be/FTczbaT2Ir4" },
+  { categoria:"disciplinares", disciplina:"natureza-informacao", tipo:"Relatório", titulo:"Relatório – Natureza da Informação", ano:"2024", pdf:"arquivos/natureza-informacao/relatorio.pdf" },
+  { categoria:"disciplinares", disciplina:"natureza-informacao", tipo:"Protótipo", titulo:"Prints do protótipo – Natureza da Informação", ano:"2024", pdf:"arquivos/natureza-informacao/prototipo.pdf" },
+  { categoria:"disciplinares", disciplina:"ces", tipo:"Vídeo", titulo:"Vídeo – Computadores, Ética e Sociedade", ano:"2025", youtube:"https://youtu.be/WZ-kOzLBUy4" },
+  { categoria:"disciplinares", disciplina:"ces", tipo:"Relatório", titulo:"Relatório – Computadores, Ética e Sociedade", ano:"2025", pdf:"arquivos/ces/relatorio.pdf" },
+  { categoria:"disciplinares", disciplina:"comunicacao-redes", tipo:"Relatório", titulo:"Relatório – Comunicação e Redes", ano:"2025", pdf:"arquivos/comunicacao-redes/relatorio.pdf" },
+  { categoria:"disciplinares", disciplina:"comunicacao-redes", tipo:"Slides", titulo:"Slides – Comunicação e Redes", ano:"2025", pdf:"arquivos/comunicacao-redes/slides.pdf" },
+  { categoria:"disciplinares", disciplina:"solucoes-desafios", tipo:"Vídeo", titulo:"Vídeo – Soluções para Desafios em Engenharia", ano:"2025", youtube:"https://youtu.be/BTH8xNzIgYg" },
+  { categoria:"disciplinares", disciplina:"solucoes-desafios", tipo:"Relatório", titulo:"Relatório – Soluções para Desafios em Engenharia", ano:"2025", pdf:"arquivos/solucoes-desafios/relatorio.pdf" },
+  { categoria:"disciplinares", disciplina:"solucoes-desafios", tipo:"Slides", titulo:"Slides – Soluções para Desafios em Engenharia", ano:"2025", pdf:"arquivos/solucoes-desafios/slides.pdf" },
+  { categoria:"disciplinares", disciplina:"estrutura-dinamica-social", tipo:"Site", titulo:"Site – Estrutura e Dinâmica Social", descricao:"Site produzido no Google Sites para a disciplina.", ano:"2025", link:"https://sites.google.com/view/btb-eds-ufabc", rotulo:"Abrir site" },
+  { categoria:"disciplinares", disciplina:"circuitos-digitais", tipo:"Relatório", titulo:"Relatório – Circuitos Digitais", ano:"2026", pdf:"arquivos/circuitos-digitais/relatorio.pdf" },
+  { categoria:"disciplinares", disciplina:"metodos-experimentais", tipo:"Relatório", titulo:"Relatório – Métodos Experimentais em Engenharia", ano:"2026", pdf:"arquivos/metodos-experimentais/relatorio.pdf" },
+  { categoria:"disciplinares", disciplina:"metodos-experimentais", tipo:"Slides", titulo:"Slides – Métodos Experimentais em Engenharia", ano:"2026", pdf:"arquivos/metodos-experimentais/slides.pdf" },
+  { categoria:"disciplinares", disciplina:"sistemas-digitais", tipo:"Relatório", titulo:"Relatório – Sistemas Digitais", ano:"2026", pdf:"arquivos/sistemas-digitais/relatorio.pdf" },
+  { categoria:"disciplinares", disciplina:"sistemas-digitais", tipo:"Testes", titulo:"Testes – Sistemas Digitais", ano:"2026", pdf:"arquivos/sistemas-digitais/testes.pdf" },
+  { categoria:"disciplinares", disciplina:"inovacoes-engenharia", tipo:"Relatório", titulo:"Relatório – Inovações para Engenharia", ano:"2026", pdf:"arquivos/inovacoes-engenharia/relatorio.pdf" },
+  { categoria:"disciplinares", disciplina:"projeto-dirigido", tipo:"Relatório", titulo:"Relatório – Projeto Dirigido", ano:"2026", pdf:"arquivos/projeto-dirigido/relatorio.pdf" },
+  { categoria:"disciplinares", disciplina:"projeto-dirigido", tipo:"Slides", titulo:"Slides – Projeto Dirigido", ano:"2026", pdf:"arquivos/projeto-dirigido/slides.pdf" },
+  { categoria:"disciplinares", disciplina:"projeto-dirigido", tipo:"Vídeo", titulo:"Vídeo – Projeto Dirigido", ano:"2026", youtube:"https://youtu.be/1PnyEXej_Eo?si=SZAQcNx0S-V08yVG" },
+  { categoria:"disciplinares", disciplina:"projeto-dirigido", tipo:"Mapa interativo", titulo:"Mapa interativo – Projeto Dirigido", descricao:"Mapa interativo desenvolvido no projeto.", ano:"2026", link:"https://tcc-energia-bdgd.pages.dev", rotulo:"Abrir mapa" },
+  { categoria:"disciplinares", disciplina:"ihc", tipo:"Relatório", titulo:"Relatório – Interação Humano-Computador", ano:"2026", pdf:"arquivos/ihc/relatorio.pdf" },
+  { categoria:"disciplinares", disciplina:"ihc", tipo:"Slides", titulo:"Slides – Interação Humano-Computador", ano:"2026", pdf:"arquivos/ihc/slides.pdf" },
+  { categoria:"disciplinares", disciplina:"ihc", tipo:"Vídeo", titulo:"Vídeo – Interação Humano-Computador", ano:"2026", youtube:"https://youtu.be/C6hy1lidm1A?si=CGa9HfFadZIbaLOx" },
+  { categoria:"disciplinares", disciplina:"ihc", tipo:"Código", titulo:"Código – Safe Route", descricao:"Repositório do projeto no GitHub.", ano:"2026", link:"https://github.com/juliamunizcarvalh0/Safe-Route-", rotulo:"Ver no GitHub" },
+  // Para mostrar um botão no Eco Indústria Modular, acrescente link:"https://..." e rotulo:"Saiba mais".
+  { categoria:"extracurriculares", tipo:"Extensão", titulo:"Eco Indústria Modular – UFABC", descricao:"Projeto de extensão voltado à sustentabilidade, economia circular e uso de software livre, com desenvolvimento de uma aplicação web. Atuei no desenvolvimento e na evolução de funcionalidades, com TypeScript, JavaScript, SQL, Bun, Docker, Supabase e Git/GitLab." }
+];
+const CATEGORIAS = { pessoais:"Pessoais", extracurriculares:"Extracurriculares" };
+
+// Página inicial: edite o HTML abaixo.
+const HOME = `
+  <h1>Olá, eu sou <span>Bruno Toledo Bispo</span></h1>
+  <p class="lead">Estudante de Ciência e Tecnologia na UFABC, em busca da primeira oportunidade de estágio na área de tecnologia.</p>
+  <div class="prose">
+    <h2>Sobre mim</h2>
+    <p>Curso o Bacharelado em Ciência e Tecnologia na UFABC desde junho de 2024, com previsão de conclusão em 2029. Por ser um curso interdisciplinar, tive contato com temas de várias áreas, como Matemática, Física, Química, Biologia e Computação.</p>
+    <p>Quero me especializar em Programação e TI. A ideia inicial é seguir para Ciência da Computação na própria UFABC, mas também considero cursos técnicos, tecnólogos e pós-graduação.</p>
+    <p>Antes da universidade, concluí o Ensino Médio no Colégio Termomecânica, em 2023. Nessa época também fui medalhista na Olimpíada Brasileira de Geografia (2022 e 2023) e no Circuito Escolar de Tênis de Mesa do ABC Paulista (2023).</p>
+
+    <h2>Projetos e extensão</h2>
+    <p>Além das provas, fiz projetos ao longo das disciplinas, como relatórios, apresentações, vídeos e sites. Eles estão na página de cada disciplina, em <a href="#disciplinas">Disciplinas</a>.</p>
+    <p>Participei do projeto de extensão Eco Indústria Modular, que está em <a href="#projetos/extracurriculares">projetos extracurriculares</a>. Também tenho <a href="#projetos/pessoais">projetos pessoais</a>, que refletem minha curiosidade e vontade de aprender, seja por conta própria, seja em cursos.</p>
+
+    <h2>Conhecimentos técnicos</h2>
+    <ul class="topics">
+      <li>Programação: Python, C, Java, JavaScript e TypeScript</li>
+      <li>Dados: SQL e fundamentos de bancos de dados</li>
+      <li>Desenvolvimento: conceitos de front-end e back-end</li>
+      <li>Ferramentas: Git/GitLab, Docker, Bun e Supabase</li>
+      <li>Análise e produtividade: Excel, Power BI e Pacote Office</li>
+      <li>Inglês: básico em conversação e intermediário em leitura técnica</li>
+    </ul>
+
+    <h2>Disponibilidade</h2>
+    <p>Moro em Santo André (SP) e estudo de manhã, geralmente das 8h às 12h. Posso atuar no Grande ABC e na capital, principalmente à tarde e à noite.</p>
+    <p>Nunca trabalhei, então busco minha primeira oportunidade para colocar em prática o que aprendi na teoria e desenvolver o que só a prática ensina. Se quiser conversar, escreva para <a href="mailto:brutoledobispo@gmail.com">brutoledobispo@gmail.com</a> ou me chame no <a href="https://www.linkedin.com/in/bruno-toledo-bispo" target="_blank" rel="noopener">LinkedIn</a>. Meu currículo está disponível para <a href="arquivos/curriculo.pdf" download>baixar em PDF</a>.</p>
+  </div>
+  <div class="doors">
+    <a class="door" href="#disciplinas"><b>Disciplinas</b><span>O que cursei, por quadrimestre e área.</span></a>
+    <a class="door" href="#projetos"><b>Projetos</b><span>Pessoais e extracurriculares.</span></a>
+  </div>`;
+
+/* ===================== CÓDIGO ===================== */
+const $main = document.getElementById("main"), $nav = document.getElementById("nav");
+const el = (t, p = {}, ...k) => { const n = Object.assign(document.createElement(t), p); k.forEach(x => n.append(x)); return n; };
+const qLabel = q => { const [a, n] = q.split("."); return `${n}º quad. de ${a}`; };
+const porId = id => DISCIPLINAS.find(d => d.id === id);
+const filtros = { q:"Todos", area:"Todas" };
+let ultimaRota = "";
+
+function chips(rotulo, opcoes, atual, aoClicar){
+  const g = el("div", { className:"fgroup", role:"group" }, el("span", { textContent:rotulo }));
+  g.setAttribute("aria-label", rotulo);
+  opcoes.forEach(o => { const b = el("button", { type:"button", textContent:o.label }); b.setAttribute("aria-pressed", String(o.value === atual)); b.onclick = () => aoClicar(o.value); g.append(b); });
+  return g;
+}
+function vazio(texto){ return el("li", { className:"empty", textContent:texto }); }
+const ytId = u => { const m = String(u || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : null; };
+const $v = document.getElementById("viewer");
+function linkBtn(href, txt, titulo, extra){
+  const a = el("a", { className:"go", href, textContent:txt });
+  if (/^https?:/.test(href)){ a.target = "_blank"; a.rel = "noopener"; }
+  if (extra) a.setAttribute("download", "");
+  if (titulo) a.setAttribute("aria-label", `${txt}: ${titulo}`);
+  return a;
+}
+function abrir(p, id){
+  const src = id ? `https://www.youtube-nocookie.com/embed/${id}?rel=0` : p.pdf;
+  const act = el("div", { className:"dact" });
+  if (p.pdf) act.append(linkBtn(p.pdf, "Baixar", "", true), linkBtn(p.pdf, "Abrir em nova aba"));
+  else act.append(linkBtn("https://www.youtube.com/watch?v=" + id, "Ver no YouTube"));
+  const x = el("button", { type:"button", className:"go", textContent:"Fechar" }); x.onclick = () => $v.close(); act.append(x);
+  const head = el("div", { className:"dhead" }, el("b", { id:"vt", textContent:p.titulo }), act);
+  if (id && location.protocol === "file:"){
+    $v.replaceChildren(head, el("p", { className:"dnote", textContent:"O player do YouTube não funciona com a página aberta direto do computador. Ele passa a funcionar com o site hospedado (por exemplo, no GitHub Pages) ou aberto por um servidor local. Por enquanto, use “Ver no YouTube”." }));
+  } else {
+    const f = el("iframe", { className:"dframe" + (p.pdf ? " pdf" : ""), src, title:p.titulo });
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    if (id){ f.allow = "encrypted-media; picture-in-picture; fullscreen"; f.setAttribute("allowfullscreen", ""); }
+    $v.replaceChildren(head, f, el("p", { className:"dnote", textContent:p.pdf ? "Se o PDF não aparecer neste aparelho, use “Abrir em nova aba” ou “Baixar”." : "Se o vídeo não carregar, use “Ver no YouTube”." }));
+  }
+  $v.showModal();
+}
+$v.addEventListener("close", () => $v.replaceChildren());
+$v.addEventListener("click", e => { if (e.target === $v) $v.close(); });
+function acoes(p){
+  const box = el("div", { className:"acts" }), id = ytId(p.youtube);
+  if (p.pdf || id){ const b = el("button", { type:"button", className:"go", textContent:p.pdf ? "Visualizar" : "Assistir" }); b.setAttribute("aria-label", `${b.textContent}: ${p.titulo}`); b.onclick = () => abrir(p, id); box.append(b); }
+  if (p.pdf) box.append(linkBtn(p.pdf, "Baixar", p.titulo, true));
+  if (id) box.append(linkBtn("https://www.youtube.com/watch?v=" + id, "Ver no YouTube", p.titulo));
+  if (p.link) box.append(linkBtn(p.link, p.rotulo || "Abrir", p.titulo));
+  return box;
+}
+function linhaProjeto(p, mostrarDisc){
+  const d = p.disciplina && porId(p.disciplina);
+  const corpo = el("div", {}, el("h3", { textContent:p.titulo })); if (p.descricao) corpo.append(el("p", { textContent:p.descricao }));
+  const meta = [mostrarDisc && d ? d.nome : null, p.ano].filter(Boolean).join(", ");
+  if (meta) corpo.append(el("span", { className:"meta", textContent:meta }));
+  return el("li", { className:"item" }, el("span", { className:"tag", textContent:p.tipo }), corpo, acoes(p));
+}
+
+function paginaHome(){ $main.innerHTML = HOME; document.title = "Bruno Toledo Bispo – Portfólio"; }
+
+function paginaDisciplinas(){
+  document.title = "Disciplinas – Bruno Toledo Bispo";
+  const qs = ["Todos", ...new Set(DISCIPLINAS.map(d => d.q))], areas = ["Todas", ...new Set(DISCIPLINAS.flatMap(d => d.areas))];
+  const ul = el("ul", { className:"list" });
+  const visiveis = DISCIPLINAS.filter(d => (filtros.q === "Todos" || d.q === filtros.q) && (filtros.area === "Todas" || d.areas.includes(filtros.area)));
+  if (!visiveis.length) ul.append(vazio("Nenhuma disciplina com esses filtros."));
+  visiveis.forEach(d => {
+    const n = PROJETOS.filter(p => p.disciplina === d.id).length;
+    const corpo = el("div", {}, el("h3", {}, el("a", { href:"#disciplina/" + d.id, textContent:d.nome })), el("p", { className:"clamp", textContent:d.resumo }),
+      el("span", { className:"meta", textContent:`${d.codigo ? d.codigo + " · " : ""}${qLabel(d.q)}${n ? " · " + n + (n > 1 ? " arquivos" : " arquivo") : ""}` }));
+    ul.append(el("li", { className:"item" }, el("div", { className:"tags" }, ...d.areas.map(a => el("span", { className:"tag", textContent:a }))), corpo,
+      el("a", { className:"go", href:"#disciplina/" + d.id, textContent:"Ver disciplina" })));
+  });
+  $main.replaceChildren(el("h1", { textContent:"Disciplinas" }),
+    el("p", { className:"lead", textContent:"Tudo o que cursei até agora. Filtre por quadrimestre ou área (uma disciplina pode pertencer a mais de uma) e abra uma disciplina para ver os detalhes." }),
+    chips("Quadrimestre", qs.map(v => ({ value:v, label:v === "Todos" ? v : qLabel(v) })), filtros.q, v => { filtros.q = v; router(); }),
+    chips("Área", areas.map(v => ({ value:v, label:v })), filtros.area, v => { filtros.area = v; router(); }), ul);
+}
+
+function bloco(v){
+  if (Array.isArray(v)) return el("ul", {}, ...v.map(t => el("li", { textContent:t })));
+  const box = el("div", {});
+  String(v).split(/\n\s*\n/).forEach(t => box.append(el("p", { textContent:t.trim() })));
+  return box;
+}
+function expansivel(titulo, conteudo){
+  return el("details", {}, el("summary", { textContent:titulo }), el("div", { className:"dbody" }, bloco(conteudo), el("span", { className:"meta", textContent:"Fonte: Catálogo de Disciplinas de Graduação da UFABC, 2025–2026." })));
+}
+function paginaDisciplina(id){
+  const d = porId(id);
+  if (!d) return paginaDisciplinas();
+  document.title = d.nome + " – Bruno Toledo Bispo";
+  const mats = PROJETOS.filter(p => p.disciplina === id);
+  const nodes = [el("a", { className:"back", href:"#disciplinas", textContent:"← Todas as disciplinas" }), el("h1", { textContent:d.nome }),
+    el("p", { className:"lead", textContent:`${d.codigo ? d.codigo + " · " : ""}${qLabel(d.q)} · ${d.areas.join(", ")}` })];
+  const resumo = el("div", { className:"prose" }, el("h2", { textContent:"Resumo" }), el("p", { textContent:d.resumo }));
+  if (d.objetivos && d.objetivos.length) resumo.append(expansivel("Objetivos oficiais", d.objetivos));
+  nodes.push(resumo);
+  const temPc = d.palavrasChave && d.palavrasChave.length;
+  if (temPc || d.ementa){
+    const pc = el("div", { className:"prose" }, el("h2", { textContent:"Palavras-chave" }));
+    if (temPc) pc.append(el("ul", { className:"topics" }, ...d.palavrasChave.map(t => el("li", { textContent:t }))));
+    if (d.ementa) pc.append(expansivel("Ementa oficial", d.ementa));
+    nodes.push(pc);
+  }
+  if (mats.length){
+    const ul = el("ul", { className:"list" });
+    mats.forEach(p => ul.append(linhaProjeto(p, false)));
+    nodes.push(el("h2", { textContent: mats.length > 1 ? "Arquivos relacionados aos projetos desenvolvidos na disciplina" : "Arquivo relacionado ao projeto desenvolvido na disciplina" }), ul);
+  }
+  $main.replaceChildren(...nodes);
+}
+
+function paginaProjetos(cat){
+  document.title = "Projetos – Bruno Toledo Bispo";
+  const atual = CATEGORIAS[cat] ? cat : "todos";
+  const itens = PROJETOS.filter(p => p.categoria !== "disciplinares" && (atual === "todos" || p.categoria === atual));
+  const ul = el("ul", { className:"list" });
+  if (!itens.length) ul.append(vazio("Nada por aqui ainda. Novos projetos serão adicionados em breve."));
+  itens.forEach(p => ul.append(linhaProjeto(p, true)));
+  const g = el("div", { className:"fgroup", role:"group" }, el("span", { textContent:"Categoria" }));
+  g.setAttribute("aria-label", "Categoria");
+  [["todos", "Todos"], ...Object.entries(CATEGORIAS)].forEach(([v, l]) => { const b = el("button", { type:"button", textContent:l }); b.setAttribute("aria-pressed", String(v === atual)); b.onclick = () => { location.hash = v === "todos" ? "#projetos" : "#projetos/" + v; }; g.append(b); });
+  $main.replaceChildren(el("h1", { textContent:"Projetos" }),
+    el("p", { className:"lead", textContent:"Trabalhos pessoais e atividades extracurriculares. Os projetos feitos nas disciplinas ficam na página de cada disciplina." }), g, ul);
+}
+
+function router(){
+  const [pagina, arg] = (location.hash.replace("#", "") || "home").split("/");
+  const rota = pagina + "/" + (arg || "");
+  ({ disciplinas:paginaDisciplinas, disciplina:() => paginaDisciplina(arg), projetos:() => paginaProjetos(arg) }[pagina] || paginaHome)();
+  const secao = pagina === "disciplina" ? "disciplinas" : (["disciplinas", "projetos"].includes(pagina) ? pagina : "home");
+  $nav.replaceChildren(...[["home", "Início"], ["disciplinas", "Disciplinas"], ["projetos", "Projetos"]].map(([id, l]) => {
+    const a = el("a", { href:"#" + id, textContent:l }); if (id === secao) a.setAttribute("aria-current", "page"); return a; }));
+  $main.append(el("footer", { textContent:"© " + new Date().getFullYear() + " Bruno Toledo Bispo" }));
+  if (rota !== ultimaRota && !(pagina === "disciplinas" && ultimaRota.startsWith("disciplinas"))) window.scrollTo(0, 0);
+  ultimaRota = rota;
+}
+window.addEventListener("hashchange", router);
+router();
+</script>
+</body>
+</html>
