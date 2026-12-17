@@ -90,6 +90,9 @@ h3.fase{font:700 1.2rem/1.25 var(--display);margin:2rem 0 .3rem}
 .go.primario:hover{background:var(--accent);color:var(--accent-ink);filter:brightness(1.12)}
 .cv{display:flex;flex-direction:column;gap:.5rem}.cv .go{text-align:center}
 @media (max-width:820px){.cv{flex-direction:row;flex-wrap:wrap}}
+figure{margin:1rem 0 1.5rem;max-width:62rem}
+figure img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+figcaption{color:var(--muted);font-size:.9rem;margin-top:.4rem}
 footer{margin-top:3rem;color:var(--muted);font-size:.88rem}
 @media (max-width:820px){.layout{grid-template-columns:1fr}
 aside{position:static;height:auto;padding:2rem 1.25rem 1rem;border-right:0;border-bottom:1px solid var(--line)}
@@ -360,6 +363,7 @@ const PROJETOS = [
   { categoria:"disciplinares", disciplina:"ihc", tipo:"Slides", titulo:"Slides – Interação Humano-Computador", ano:"2026", pdf:"arquivos/ihc/slides.pdf" },
   { categoria:"disciplinares", disciplina:"ihc", tipo:"Vídeo", titulo:"Vídeo – Interação Humano-Computador", ano:"2026", youtube:"https://youtu.be/C6hy1lidm1A?si=CGa9HfFadZIbaLOx" },
   { categoria:"disciplinares", disciplina:"ihc", tipo:"Código", titulo:"Código – Safe Route", descricao:"Repositório do projeto no GitHub.", ano:"2026", link:"https://github.com/juliamunizcarvalh0/Safe-Route-", rotulo:"Ver no GitHub" },
+  { categoria:"pessoais", tipo:"Análise de dados", titulo:"Análise de cancelamento de clientes (churn)", descricao:"Estudo em Python sobre por que clientes cancelam uma assinatura e quais ações realmente reduzem o cancelamento, com checagem de qualidade dos dados, regras de risco e modelos preditivos. Os dados são fictícios, gerados por IA.", ano:"2026", etiquetas:["Python", "pandas", "scikit-learn", "Jupyter"], link:"#projeto/analise-cancelamento-clientes", rotulo:"Ver detalhes", extras:[{ link:"https://github.com/brutoledo05/analise-cancelamento-clientes", rotulo:"Ver no GitHub" }] },
   { categoria:"profissionais", tipo:"Freelance", titulo:"Site da RE Master Paletes", descricao:"Versão inicial do site institucional de uma empresa de paletes de madeira, reforma e logística, desenvolvida como freelancer e entregue com todos os recursos preparados para ajustes posteriores, que o próprio dono passou a fazer. A empresa usa o site até hoje.", ano:"Fevereiro a Março de 2026", logo:"imagens/re-master-paletes.jpg", logoCheio:true, logoAlt:"Logo da RE Master Paletes", etiquetas:["Google Sites", "HTML", "Google Forms", "Google Maps"], link:"#projeto/re-master-paletes", rotulo:"Ver detalhes", extras:[{ link:"https://www.remasterpaletes.com.br", rotulo:"Visitar site" }] },
   { categoria:"extracurriculares", tipo:"Extensão", titulo:"Eco Indústria Modular – UFABC", descricao:"Projeto de extensão voltado à sustentabilidade, economia circular e uso de software livre, com desenvolvimento de uma aplicação web. Atuei no desenvolvimento e na evolução de funcionalidades, com TypeScript, JavaScript, SQL, Bun, Docker, Supabase e Git/GitLab.", link:"#projeto/eco-industria-modular", rotulo:"Ver detalhes e arquivos", ano:"Maio a Novembro de 2026", extras:[{ link:"https://www.ecoindustriamodular.com", rotulo:"Visitar site" }, { link:"https://www.instagram.com/ecoindustriamodular", rotulo:"Instagram" }], logo:"imagens/eco-industria-modular.png", logoAlt:"Logo do projeto Eco Indústria Modular", etiquetas:["TypeScript", "JavaScript", "SQL", "Bun", "Docker", "Supabase", "Git"] }
 ];
@@ -462,6 +466,103 @@ const DETALHES = {
       }
     ],
     "notaTecnologias": "O site foi feito no Google Sites (no-code), com o botão do WhatsApp escrito em HTML."
+  },
+  "analise-cancelamento-clientes": {
+    "titulo": "Análise de cancelamento de clientes (churn)",
+    "subtitulo": "Projeto pessoal · Análise de dados em Python · 2026",
+    "voltarHref": "#projetos/pessoais",
+    "voltarTexto": "← Projetos pessoais",
+    "links": [
+      {
+        "href": "https://github.com/brutoledo05/analise-cancelamento-clientes",
+        "rotulo": "Ver no GitHub"
+      },
+      {
+        "href": "https://github.com/brutoledo05/analise-cancelamento-clientes/blob/main/notebooks/analise_cancelamento.ipynb",
+        "rotulo": "Abrir notebook"
+      }
+    ],
+    "resumo": [
+      "Projeto de estudo em Python que investiga por que clientes cancelam uma assinatura e quais ações têm potencial real de reduzir esse cancelamento. A estrutura é inspirada no case do mini curso Python Insights (Hashtag Treinamentos, 2024), e eu fui além dele, com checagens de qualidade, modelos preditivos e uma discussão sobre o que de fato reduz o cancelamento.",
+      "**Sobre os dados:** a base é fictícia e foi gerada por IA (Claude, da Anthropic) por um script do próprio repositório, com semente fixa. Por isso, a análise mostra que o método recupera os efeitos embutidos pelo gerador, não que eles existam em clientes reais."
+    ],
+    "secoes": [
+      {
+        "titulo": "O que a análise faz",
+        "itens": [
+          "**Checagem de qualidade:** valores vazios e linhas duplicadas, tratados antes da divisão entre treino e teste, para evitar vazamento de dados.",
+          "**Cobertura das regras:** cada condição de risco é avaliada pelo tamanho do grupo e pela porcentagem dos cancelamentos que explica.",
+          "**Filtrar linhas × reduzir cancelamento:** mostra por que remover da base quem cancela não reduz o cancelamento de verdade, e propõe um cenário de impacto mais realista.",
+          "**Fatores acionáveis × não acionáveis:** inclui a hipótese de que o total gasto é consequência do cancelamento, e não causa.",
+          "**Modelos preditivos:** regressão logística, árvore de decisão e Random Forest, comparados com um baseline, com AUC, matriz de confusão e importância de variáveis.",
+          "**Risco residual:** reengajamento de clientes sem interação há mais de 15 meses e uma discussão ética sobre o uso da variável sexo."
+        ]
+      },
+      {
+        "titulo": "Principais resultados",
+        "itens": [
+          "A taxa geral de cancelamento é de cerca de 58,1%, em uma base de 51.250 linhas e 12 colunas, com duplicadas e valores vazios inseridos de propósito para haver o que tratar.",
+          "Cinco condições de risco (contrato mensal, 5 ou mais ligações ao call center, atraso acima de 20 dias, idade acima de 50 anos e gasto de até 500) cobrem cerca de 62% da base, têm cerca de 88% de cancelamento e explicam cerca de 94% dos cancelamentos.",
+          "Clientes sem nenhuma dessas condições cancelam cerca de 9,0%.",
+          "Filtrar linhas levaria a taxa de 58,1% para 9,0%, mas isso não é uma redução real: é só a taxa do que sobrou.",
+          "Considerando apenas fatores acionáveis, o teto de redução vai de 58,1% para cerca de 32,6% no cenário otimista, e para cerca de 51,7% com 25% de recuperação.",
+          "Os modelos tiveram acurácia entre 81% e 89% e AUC entre 0,89 e 0,94, contra 58% do baseline."
+        ]
+      },
+      {
+        "titulo": "Gráficos",
+        "galeria": [
+          {
+            "src": "imagens/churn-cobertura-regras.png",
+            "alt": "Gráfico de barras com a cobertura de cada regra de risco: 5 ou mais ligações ao call center explicam 40% dos cancelamentos, contrato mensal 32%, gasto total até 500 32%, atraso acima de 20 dias 31% e idade acima de 50 anos 27%.",
+            "legenda": "Quanto dos cancelamentos cada regra de risco explica (as regras se sobrepõem)."
+          },
+          {
+            "src": "imagens/churn-taxa-por-variavel.png",
+            "alt": "Sete gráficos de linha com a taxa de cancelamento por variável. Ligações ao call center, dias de atraso, idade e total gasto mostram saltos claros perto de 5, 20, 50 e 500; meses desde a última interação sobe um pouco após 15 meses; frequência de uso e tempo como cliente ficam perto da média.",
+            "legenda": "Taxa de cancelamento por variável numérica. A linha tracejada é a taxa geral."
+          }
+        ]
+      },
+      {
+        "titulo": "Limitações",
+        "itens": [
+          "A base é sintética, então as relações são mais limpas do que em dados reais.",
+          "Associação não é causalidade, e os limiares das regras vieram de inspeção visual dos dados.",
+          "Os cenários de recuperação de clientes são hipóteses, não estimativas."
+        ]
+      }
+    ],
+    "tecnologias": [
+      {
+        "grupo": "Análise e dados",
+        "itens": [
+          "Python",
+          "pandas",
+          "NumPy"
+        ]
+      },
+      {
+        "grupo": "Visualização",
+        "itens": [
+          "Matplotlib",
+          "Seaborn"
+        ]
+      },
+      {
+        "grupo": "Modelagem",
+        "itens": [
+          "scikit-learn"
+        ]
+      },
+      {
+        "grupo": "Ambiente",
+        "itens": [
+          "Jupyter"
+        ]
+      }
+    ],
+    "notaTecnologias": "A base é gerada por um script do repositório (src/gerar_base_sintetica.py), de forma reproduzível, com semente fixa."
   }
 };
 const CATEGORIAS = { profissionais:"Profissionais", extracurriculares:"Extracurriculares", pessoais:"Pessoais" };
@@ -673,8 +774,11 @@ function paginaProjeto(id){
   const links = e.links || (e.site ? [{ href:e.site, rotulo:e.siteRotulo || "Visitar site" }] : []);
   if (links.length) nodes.push(el("div", { className:"acts topo" }, ...links.map(l => linkBtn(l.href, l.rotulo, e.titulo))));
   nodes.push(el("h2", { textContent:"Resumo" }), el("div", { className:"prose" }, ...e.resumo.map(p => paragrafo(p))));
-  (e.secoes || []).forEach(sec => nodes.push(el("h2", { textContent:sec.titulo }),
-    el("ul", { className:"topics" }, ...sec.itens.map(t => { const li = el("li"); li.append(...inline(t)); return li; }))));
+  (e.secoes || []).forEach(sec => {
+    nodes.push(el("h2", { textContent:sec.titulo }));
+    if (sec.galeria) sec.galeria.forEach(f => nodes.push(el("figure", {}, el("img", { src:f.src, alt:f.alt, loading:"lazy" }), el("figcaption", { textContent:f.legenda }))));
+    else nodes.push(el("ul", { className:"topics" }, ...sec.itens.map(t => { const li = el("li"); li.append(...inline(t)); return li; })));
+  });
   if (e.tecnologias){
     nodes.push(el("h2", { textContent:"Tecnologias e ferramentas" }));
     e.tecnologias.forEach(g => nodes.push(el("p", { className:"grp", textContent:g.grupo }), chipsLista(g.itens)));
