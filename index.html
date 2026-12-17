@@ -364,6 +364,7 @@ const PROJETOS = [
   { categoria:"disciplinares", disciplina:"ihc", tipo:"Vídeo", titulo:"Vídeo – Interação Humano-Computador", ano:"2026", youtube:"https://youtu.be/C6hy1lidm1A?si=CGa9HfFadZIbaLOx" },
   { categoria:"disciplinares", disciplina:"ihc", tipo:"Código", titulo:"Código – Safe Route", descricao:"Repositório do projeto no GitHub.", ano:"2026", link:"https://github.com/juliamunizcarvalh0/Safe-Route-", rotulo:"Ver no GitHub" },
   { categoria:"pessoais", tipo:"Análise de dados", titulo:"Análise de cancelamento de clientes (churn)", descricao:"Estudo em Python sobre por que clientes cancelam uma assinatura e quais ações realmente reduzem o cancelamento, com checagem de qualidade dos dados, regras de risco e modelos preditivos. Os dados são fictícios, gerados por IA.", ano:"2026", etiquetas:["Python", "pandas", "scikit-learn", "Jupyter"], link:"#projeto/analise-cancelamento-clientes", rotulo:"Ver detalhes", extras:[{ link:"https://github.com/brutoledo05/analise-cancelamento-clientes", rotulo:"Ver no GitHub" }] },
+  { categoria:"pessoais", tipo:"Machine learning", titulo:"Previsão de score de crédito com machine learning", descricao:"Estudo em Python que compara modelos de classificação para prever o score de crédito de clientes de um banco, com foco em avaliação honesta: divisão por cliente para evitar vazamento de dados e comparação com um baseline. Os dados são fictícios, gerados por IA.", ano:"2026", etiquetas:["Python", "scikit-learn", "pandas", "Jupyter"], link:"#projeto/score-credito-ml", rotulo:"Ver detalhes", extras:[{ link:"https://github.com/brutoledo05/score-credito-ml", rotulo:"Ver no GitHub" }] },
   { categoria:"profissionais", tipo:"Freelance", titulo:"Site da RE Master Paletes", descricao:"Versão inicial do site institucional de uma empresa de paletes de madeira, reforma e logística, desenvolvida como freelancer e entregue com todos os recursos preparados para ajustes posteriores, que o próprio dono passou a fazer. A empresa usa o site até hoje.", ano:"Fevereiro a Março de 2026", logo:"imagens/re-master-paletes.jpg", logoCheio:true, logoAlt:"Logo da RE Master Paletes", etiquetas:["Google Sites", "HTML", "Google Forms", "Google Maps"], link:"#projeto/re-master-paletes", rotulo:"Ver detalhes", extras:[{ link:"https://www.remasterpaletes.com.br", rotulo:"Visitar site" }] },
   { categoria:"extracurriculares", tipo:"Extensão", titulo:"Eco Indústria Modular – UFABC", descricao:"Projeto de extensão voltado à sustentabilidade, economia circular e uso de software livre, com desenvolvimento de uma aplicação web. Atuei no desenvolvimento e na evolução de funcionalidades, com TypeScript, JavaScript, SQL, Bun, Docker, Supabase e Git/GitLab.", link:"#projeto/eco-industria-modular", rotulo:"Ver detalhes e arquivos", ano:"Maio a Novembro de 2026", extras:[{ link:"https://www.ecoindustriamodular.com", rotulo:"Visitar site" }, { link:"https://www.instagram.com/ecoindustriamodular", rotulo:"Instagram" }], logo:"imagens/eco-industria-modular.png", logoAlt:"Logo do projeto Eco Indústria Modular", etiquetas:["TypeScript", "JavaScript", "SQL", "Bun", "Docker", "Supabase", "Git"] }
 ];
@@ -563,6 +564,104 @@ const DETALHES = {
       }
     ],
     "notaTecnologias": "A base é gerada por um script do repositório (src/gerar_base_sintetica.py), de forma reproduzível, com semente fixa."
+  },
+  "score-credito-ml": {
+    "titulo": "Previsão de score de crédito com machine learning",
+    "subtitulo": "Projeto pessoal · Machine learning em Python · 2026",
+    "voltarHref": "#projetos/pessoais",
+    "voltarTexto": "← Projetos pessoais",
+    "links": [
+      {
+        "href": "https://github.com/brutoledo05/score-credito-ml",
+        "rotulo": "Ver no GitHub"
+      },
+      {
+        "href": "https://github.com/brutoledo05/score-credito-ml/blob/main/notebooks/analise_score_credito.ipynb",
+        "rotulo": "Abrir notebook"
+      }
+    ],
+    "resumo": [
+      "Projeto de estudo em Python que constrói e avalia modelos de classificação para prever o score de crédito de clientes de um banco (Poor, Standard ou Good), com foco em avaliação honesta do modelo. A estrutura é inspirada no case do mini curso Python IA (Jornada Python, Hashtag Treinamentos, 2024), e eu fui além dele, principalmente no cuidado com vazamento de dados e na forma de avaliar os resultados.",
+      "**Sobre os dados:** a base é fictícia e foi gerada por IA (Claude, da Anthropic) por um script do próprio repositório, com semente fixa. Por isso, a análise mostra que o método recupera as relações embutidas pelo gerador, não que elas existam em clientes reais."
+    ],
+    "secoes": [
+      {
+        "titulo": "O que o projeto faz",
+        "itens": [
+          "**Estrutura cliente × mês:** identifica que cada cliente tem vários registros (5.000 clientes em 8 meses, 40.000 linhas) e que a maioria das colunas não muda entre os meses.",
+          "**Vazamento de dados:** divide treino e teste por cliente (GroupShuffleSplit) e usa validação cruzada agrupada (GroupKFold), medindo quanto a divisão por linha infla a acurácia.",
+          "**Pré-processamento com pipelines:** OrdinalEncoder com ordem explícita para o mix de crédito, OneHotEncoder para variáveis nominais e StandardScaler onde importa (KNN e regressão logística), em vez de LabelEncoder em tudo.",
+          "**Avaliação completa:** baseline, F1 macro, relatório por classe e matriz de confusão, além da acurácia.",
+          "**Cinco modelos comparados:** baseline, KNN, regressão logística, Random Forest e Gradient Boosting.",
+          "**Importância por permutação** no conjunto de teste, no lugar da importância interna da floresta.",
+          "**Previsão de novos clientes** com probabilidades, e uma demonstração do erro clássico de refazer o codificador com os dados novos."
+        ]
+      },
+      {
+        "titulo": "Principais resultados",
+        "itens": [
+          "O baseline (chutar sempre “Standard”) acerta 53,0%.",
+          "Com validação cruzada agrupada por cliente, os melhores modelos chegam a cerca de 73% de acurácia e F1 macro de cerca de 0,71, com regressão logística, Random Forest e Gradient Boosting empatados.",
+          "Dividir treino e teste por linha, em vez de por cliente, infla os resultados: o Random Forest cai de 78,6% para 72,6%, o KNN escalado de 77,6% para 63,4%, e o KNN sem escala de 68,3% para 45,4%, abaixo do baseline.",
+          "As variáveis mais importantes por permutação são o mix de crédito, os juros do empréstimo e os dias de atraso.",
+          "O modelo erra quase só entre classes vizinhas, e “Good” é a mais difícil, com revocação de 62%."
+        ]
+      },
+      {
+        "titulo": "Gráficos",
+        "galeria": [
+          {
+            "src": "imagens/score-comparacao-split.png",
+            "alt": "Gráfico de barras que compara a acurácia de Random Forest, KNN sem escala e KNN escalado com divisão aleatória por linha e divisão por cliente. A divisão por linha dá resultados mais altos em todos os modelos, e o KNN sem escala cai para cerca de 0,45 com a divisão por cliente, abaixo do baseline de 53%.",
+            "legenda": "O mesmo modelo com duas formas de dividir os dados: por linha (como no curso) e por cliente (correto)."
+          },
+          {
+            "src": "imagens/score-importancia-permutacao.png",
+            "alt": "Gráfico de barras horizontais com a importância por permutação das variáveis. Mix de crédito, juros do empréstimo e dias de atraso lideram, e variáveis como profissão, idade e taxa de uso do crédito ficam perto de zero.",
+            "legenda": "Importância por permutação no conjunto de teste (queda no F1 macro ao embaralhar cada coluna)."
+          }
+        ]
+      },
+      {
+        "titulo": "Limitações",
+        "itens": [
+          "A base é sintética, com relações mais limpas e quase lineares do que em dados reais. O empate entre o modelo simples e os sofisticados não deve ser generalizado.",
+          "Não há ajuste de hiperparâmetros nem calibração de probabilidades.",
+          "Cada linha é tratada isoladamente, e a série temporal de cada cliente não é aproveitada.",
+          "Usar idade e profissão em decisões de crédito exige cuidado ético e legal."
+        ]
+      }
+    ],
+    "tecnologias": [
+      {
+        "grupo": "Análise e dados",
+        "itens": [
+          "Python",
+          "pandas",
+          "NumPy"
+        ]
+      },
+      {
+        "grupo": "Visualização",
+        "itens": [
+          "Matplotlib",
+          "Seaborn"
+        ]
+      },
+      {
+        "grupo": "Modelagem",
+        "itens": [
+          "scikit-learn"
+        ]
+      },
+      {
+        "grupo": "Ambiente",
+        "itens": [
+          "Jupyter"
+        ]
+      }
+    ],
+    "notaTecnologias": "As bases são geradas por um script do repositório (src/gerar_base_sintetica.py), de forma reproduzível, com semente fixa."
   }
 };
 const CATEGORIAS = { profissionais:"Profissionais", extracurriculares:"Extracurriculares", pessoais:"Pessoais" };
